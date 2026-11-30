@@ -412,6 +412,52 @@ ol.deny .t { white-space: normal; }
 .runeout { margin-top: 8px; min-height: 40px; word-break: break-word; }
 [hidden] { display: none !important; }
 .card > h4 { padding-right: 26px; }
+/* ---- new: passport, play strip, trails, arcade, cartouche, sorter, world map ---- */
+.randbtn { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--muted); padding: 6px 10px; }
+.randbtn:hover { color: var(--ink); border-color: var(--accent); }
+@media (max-width: 640px) { .randbtn .lbl { display: none; } }
+.passport { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; }
+.passport .rank { font-family: var(--display); font-size: 20px; color: var(--rubric); }
+.passport .pstats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.passport .pstats b { color: var(--ink); font-family: var(--mono); }
+.playstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 10px; }
+.playcard { display: grid; gap: 4px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; cursor: pointer; text-align: left; }
+.playcard:hover { border-color: var(--accent); transform: translateY(-2px); }
+.playcard .k { font: 600 11px var(--ui); text-transform: uppercase; letter-spacing: .08em; color: var(--rubric); }
+.playcard b { font: 400 20px var(--display); }
+.playcard span { font-size: 13px; color: var(--muted); }
+.trails { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.trail { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; display: grid; gap: 8px; align-content: start; }
+.trail h4 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 0; }
+.trail p { margin: 0; font-size: 13px; color: var(--muted); }
+.trail .stops { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.trail .stops a { font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); background: var(--bg); }
+.trail .stops a:hover { border-color: var(--accent); color: var(--rubric); }
+.home-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.also { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--rule); align-items: center; }
+.also .al { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.also a { font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+.also a:hover { border-color: var(--accent); color: var(--rubric); }
+.arcade-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+.oy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 10px 0; }
+@media (max-width: 640px) { .oy-grid { grid-template-columns: 1fr; } }
+.oy-btn { display: grid; gap: 6px; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; padding: 16px; font-weight: 400; align-content: start; transition: border-color .15s; }
+.oy-btn:hover:not(:disabled) { border-color: var(--accent); }
+.oy-btn b { font: 400 22px/1.2 var(--display); }
+.oy-btn .oy-d { font: 600 13px var(--mono); color: var(--rubric); }
+.oy-btn.right { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok) inset; }
+.oy-btn.wrong { border-color: var(--no); box-shadow: 0 0 0 2px var(--no) inset; }
+.art-pic { max-height: 280px; width: 100%; object-fit: contain; border-radius: 8px; background: var(--bg); border: 1px solid var(--rule); }
+.cartouche { display: inline-flex; align-items: center; padding: 10px 22px; margin-top: 10px; border: 3px solid var(--rubric); border-radius: 999px; background: var(--bg); font: 38px/1.2 "Noto Sans Egyptian Hieroglyphs", var(--display); color: var(--ink); letter-spacing: .08em; position: relative; min-height: 62px; }
+.cartouche::after { content: ""; display: inline-block; width: 4px; height: 46px; background: var(--rubric); margin-left: 14px; border-radius: 2px; }
+.phxout { font: 32px/1.3 "Noto Sans Phoenician", var(--display); color: var(--rubric); direction: rtl; unicode-bidi: bidi-override; margin-top: 8px; min-height: 44px; letter-spacing: .08em; }
+.sorter-q { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; display: grid; gap: 10px; margin: 12px 0; }
+.sorter-opts { display: grid; gap: 8px; }
+.sorter-opts button { text-align: left; font-weight: 400; background: var(--bg); color: var(--ink); border: 1px solid var(--rule); padding: 10px 14px; }
+.sorter-opts button:hover { border-color: var(--accent); }
+.wmap-box { position: relative; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--sea); }
+.wmap-box canvas { width: 100%; height: 380px; display: block; cursor: pointer; }
+.wmap-info { margin-top: 10px; }
 </style>
 
 <div class="wrap">
@@ -427,6 +473,7 @@ ol.deny .t { white-space: normal; }
   </header>
   <div class="navbar" id="navbar">
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <button type="button" class="ghost randbtn" id="rand-btn" title="Jump to a random fact-checked claim" aria-label="Surprise me with a random claim"><span aria-hidden="true">🎲</span><span class="lbl">Surprise</span></button>
     <button type="button" class="ghost searchbtn" id="search-btn" aria-label="Search everything" aria-keyshortcuts="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lbl">Search</span><kbd>/</kbd></button>
     <div class="menupanel" id="menupanel" hidden></div>
   </div>
@@ -438,17 +485,23 @@ ol.deny .t { white-space: normal; }
       <div>
         <p class="kicker">Every claim checked against the sources</p>
         <h2>Lost civilizations, secret societies and banned books</h2>
-        <p class="lede">Atlantis, the Templars, the Book of Enoch, Bible codes and the Illuminati, sorted into what the evidence supports, what is argued and what is myth. Every card gives its verdict, and every Bible figure is counted live from the text.</p>
-        <div class="hero-cta"><a class="btn" href="#timeline">Start the timeline <span aria-hidden="true">→</span></a><button type="button" class="ghost" data-search>Search everything <kbd>/</kbd></button></div>
-        <div class="stats"><div><b id="st-claims" class="num">…</b><span>claims with a verdict</span></div><div><b id="st-verses" class="num">31,102</b><span>verses searchable</span></div><div><b id="st-xrefs" class="num">341,282</b><span>cross-references</span></div><div><b class="num">12</b><span>sacred books compared</span></div></div>
+        <p class="lede">Atlantis, the Templars, the Book of Enoch, banned books, undeciphered scripts and Bible codes—sorted into what the evidence supports, what is argued and what is myth. Every card gives its verdict, and every Bible figure is counted live from the text.</p>
+        <div class="hero-cta"><a class="btn" href="#play">Play daily challenge <span aria-hidden="true">→</span></a><a class="btn" href="#timeline" style="background:var(--surface);color:var(--ink);border:1px solid var(--rule)">23,000-year timeline</a><button type="button" class="ghost" id="hero-rand">🎲 Surprise me</button><button type="button" class="ghost" data-search>Search <kbd>/</kbd></button></div>
+        <div class="stats"><div><b id="st-claims" class="num">…</b><span>claims with a verdict</span></div><div><b id="st-verses" class="num">31,102</b><span>verses searchable</span></div><div><b id="st-xrefs" class="num">341,282</b><span>cross-references</span></div><div><b id="st-books" class="num">13</b><span>sacred books compared</span></div></div>
       </div>
       <figure><img src="img/flammarion.jpg" alt="A traveller kneels at the edge of the world and pushes his head through the sky to see the machinery beyond"><figcaption>The Flammarion engraving: a traveller looks through the edge of the sky. Often called medieval, it first appeared in a book by Camille Flammarion in 1888. <a href="https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg" target="_blank" rel="noopener">Artist unknown</a>, public domain.</figcaption></figure>
     </div>
-    <div class="home-h"><h3>Explore</h3></div>
-    <div id="home-tiles"></div>
-    <div class="home-h"><h3>Real or myth?</h3><span class="status">A random claim from the site</span></div>
+    <div class="passport" id="passport"></div>
+    <div class="home-h"><h3>Play today</h3><a class="ref" href="#play">Open full arcade →</a></div>
+    <div class="playstrip" id="home-playstrip"></div>
+    <div class="home-h"><h3>Quick round: Real or myth?</h3><span class="status">A random claim from the site</span></div>
     <div class="game" id="game"><p class="status">Loading the claims…</p></div>
-    <div class="home-h"><h3>Tools &amp; games</h3></div>
+    <div class="home-h"><h3>Rabbit hole trails</h3><span class="status">Follow one mystery across multiple sections</span></div>
+    <div class="trails" id="home-trails"></div>
+    <div class="home-h"><h3>Explore all sections</h3><span class="status" id="home-sec-count"></span></div>
+    <div class="home-tabs" id="home-tabs" role="tablist" aria-label="Filter sections by theme"></div>
+    <div id="home-tiles"></div>
+    <div class="home-h"><h3>Tools &amp; scripture explorers</h3></div>
     <div class="tools" id="home-tools"></div>
     <div class="home-h"><h3>More from Nobler Works</h3><span class="status">Our other apps and open-source projects</span></div>
     <div class="tiles" id="home-apps"></div>
@@ -475,8 +528,8 @@ ol.deny .t { white-space: normal; }
   </section>
 
   <section id="v-timeline" hidden>
-    <h2>Eleven thousand years, scrolled</h2>
-    <p class="lede">From the White Sands footprints to the Dead Sea Scrolls, across the Bible's world and the religions and mysteries around it. Scroll down and the map follows: it flies between places, journeys draw themselves in, and the year runs with you. Dates before about 900 BC are traditional or disputed, and each card says so.</p>
+    <h2>Twenty-three thousand years, scrolled</h2>
+    <p class="lede">From the White Sands footprints (c. 21,000 BC) to the Dead Sea Scrolls and modern discoveries, across the Bible's world and the civilisations and mysteries around it. Scroll down and the map follows: it flies between places, journeys draw themselves in, and the year runs with you. Dates before about 900 BC are traditional or disputed, and each card says so.</p>
     <div class="tl">
       <div class="tl-steps" id="tl-steps"></div>
       <div class="tl-stage"><div class="tl-map"><canvas id="tl-map" aria-label="Map following the timeline"></canvas><div class="tl-year" id="tl-year"></div><div class="tl-era" id="tl-era"></div></div><div class="tl-axis" id="tl-axis"></div></div>
@@ -487,6 +540,7 @@ ol.deny .t { white-space: normal; }
       <label class="f">Reference <input type="text" id="verse-in" value="John 1:1" autocomplete="off" spellcheck="false" placeholder="e.g. Romans 8:28"></label>
       <button type="submit">Look up</button>
       <button type="button" class="ghost" id="verse-rand">Random verse</button>
+      <a class="ghost btn" href="read/" style="background:transparent;color:var(--ink);border:1px solid var(--rule);padding:8px 14px;font-weight:500">Browse all 1,189 chapters ↗</a>
       <span class="status" id="verse-err" role="status"></span>
     </form>
     <div id="verse-out"></div>
@@ -690,6 +744,13 @@ ol.deny .t { white-space: normal; }
     <h2>Lost civilizations</h2>
     <p class="lede">Real sites that rewrote history, and theories that went further than the evidence. Each card says which is which.</p>
     <div class="cards" id="lost-civ"></div>
+    <h2 class="sub">Claimed age vs. dated age</h2>
+    <p class="lede">Fringe theories often push famous monuments back to the Ice Age. Here is how the popular claimed ages compare with radiocarbon, luminescence and archaeological dates.</p>
+    <div class="chart" id="age-chart"></div>
+    <h2 class="sub">World mysteries map</h2>
+    <p class="lede">Twenty-four iconic sites across the globe, coloured by verdict: green for confirmed archaeology, amber for contested, red for myth. Click any dot to inspect and jump straight to its card.</p>
+    <div class="wmap-box"><canvas id="wmap-canvas" aria-label="Interactive world map of ancient mysteries"></canvas></div>
+    <div class="wmap-info" id="wmap-info"></div>
     <h2 class="sub">Giza theories</h2>
     <div class="cards" id="lost-giza"></div>
     <h2 class="sub">Lost technology that was real</h2>
@@ -704,6 +765,43 @@ ol.deny .t { white-space: normal; }
     <div class="cards" id="lost-forbidden"></div>
   </section>
 
+  <section id="v-east" hidden>
+    <h2>India &amp; China</h2>
+    <p class="lede">The Indus Valley's undeciphered script, Sanskrit epics and flying machines, Qin Shi Huang's mercury-lined tomb, the <em>I Ching</em>'s surprising link to binary code, and the truth behind the Chinese pyramids and Yonaguni.</p>
+    <div class="chart" id="east-chrono"></div>
+    <h2 class="sub">Claims and history</h2>
+    <div class="cards" id="east-cards"></div>
+  </section>
+
+  <section id="v-africa" hidden>
+    <h2>Africa &amp; the Pacific</h2>
+    <p class="lede">Sudan's forgotten pyramids, Ethiopia's Ark of the Covenant, Great Zimbabwe, Timbuktu's manuscripts, Easter Island's moai and rongorongo, Nan Madol, Gunung Padang, Malta's ancient temples, and the lost-continent myths of Mu and Lemuria.</p>
+    <h2 class="sub">Claims and history</h2>
+    <div class="cards" id="africa-cards"></div>
+  </section>
+
+  <section id="v-banned" hidden>
+    <h2>Banned books &amp; undeciphered artifacts</h2>
+    <p class="lede">The manuscripts nobody can read, the libraries that burned (and the myths about how they did), the Church's banned-books index, Renaissance grimoires, and the real history of Tarot and the witch trials.</p>
+    <h2 class="sub">Books, scripts and artifacts</h2>
+    <div class="cards" id="banned-cards"></div>
+  </section>
+
+  <section id="v-play" hidden>
+    <h2>Play &amp; daily challenges</h2>
+    <p class="lede">Test your instinct for real history versus myth, race the clock on chronology, identify passages from thirteen sacred texts, and spot real artifacts from famous hoaxes. Everything runs locally and saves your rank in your browser.</p>
+    <div class="passport" id="play-passport"></div>
+    <div class="arcade-tabs" id="arcade-tabs" role="tablist" aria-label="Games">
+      <button type="button" class="chip" data-game="daily" aria-pressed="true">Daily 5</button>
+      <button type="button" class="chip" data-game="rom" aria-pressed="false">Real or Myth?</button>
+      <button type="button" class="chip" data-game="older" aria-pressed="false">Older or Younger?</button>
+      <button type="button" class="chip" data-game="text" aria-pressed="false">Guess the Text</button>
+      <button type="button" class="chip" data-game="artifact" aria-pressed="false">Artifact or Hoax?</button>
+    </div>
+    <div id="play-stage"></div>
+    <p class="status" style="margin-top:18px">Looking for Bible wordplay? Try <a class="ref" href="#ladder">Verse Ladder &amp; Bible Quiz</a> or <a class="ref" href="#codes">Code Breaker</a>.</p>
+  </section>
+
   <section id="v-egypt" hidden>
     <h2>Ancient Egypt</h2>
     <p class="lede">Three thousand years of pharaohs, the gods who outlived them in Greek and Christian dress, the spells buried with the dead, and the theories about what lies under Giza. Each claim has its verdict.</p>
@@ -711,6 +809,12 @@ ol.deny .t { white-space: normal; }
     <h2 class="sub">The gods</h2>
     <p class="lede">Sixteen of the most important, with their names in hieroglyphs.</p>
     <div class="gods" id="eg-gods"></div>
+    <div class="checker" style="margin-top:18px">
+      <h3>Write your name in a royal cartouche</h3>
+      <label class="f">Name (phonetic uniliteral hieroglyphs) <input type="text" id="eg-cart-in" value="Cleopatra" autocomplete="off" maxlength="24"></label>
+      <div class="cartouche" id="eg-cart-out" aria-live="polite"></div>
+      <p class="status" style="margin:6px 0 0">Pharaohs' names were enclosed in an oval <em>shenu</em> (cartouche) to protect them—the clue that helped Champollion crack the Rosetta Stone in 1822.</p>
+    </div>
     <h2 class="sub">The Book of the Dead</h2>
     <p class="lede">The spells that carried the dead through judgment. The whole of Budge's 1901 selection, 89 chapters, is in the Library, linked to the Bible where they meet.</p>
     <div class="cards" id="eg-book"></div>
@@ -739,6 +843,11 @@ ol.deny .t { white-space: normal; }
     <h2 class="sub">The alphabet, letter by letter</h2>
     <p class="lede">Each Phoenician letter was named after a thing whose name began with its sound. Meanings marked “?” are uncertain.</p>
     <div class="tablewrap"><table id="ph-abc"></table></div>
+    <div class="checker" style="margin-top:14px">
+      <h3>Write your name in Phoenician</h3>
+      <label class="f">Written right-to-left in the 22-letter abjad (vowels were mostly omitted) <input type="text" id="ph-name-in" value="Carthage" autocomplete="off" maxlength="32"></label>
+      <div class="phxout" id="ph-name-out" aria-live="polite"></div>
+    </div>
     <h2 class="sub">Claims and history</h2>
     <div class="cards" id="ph-cards"></div>
   </section>
@@ -839,6 +948,9 @@ ol.deny .t { white-space: normal; }
     <div class="controls"><button type="button" id="dante-read">Read the Comedy from Inferno 1</button><span class="status">Longfellow's translation, 1867, in the Library</span></div>
     <div class="dante-map" id="dante-map"></div>
     <div id="dante-pick"></div>
+    <h2 class="sub">Which circle of Hell would Dante put you in?</h2>
+    <p class="lede">Dante sorted sinners by his own medieval moral scale—putting traitors and frauds far below lust and gluttony. Answer five quick questions to see where Virgil would guide you.</p>
+    <div id="dante-sorter"></div>
     <h2 class="sub">The pictures</h2>
     <p class="lede">Gustave Doré's engravings of 1857–68 fixed the look of Dante's world, as Botticelli and Blake had tried before him.</p>
     <div class="gallery" id="dante-gallery"></div>
@@ -1051,9 +1163,34 @@ $("theme-btn").onclick = () => { const order = ["auto", "light", "dark"], m = st
 darkMQ.addEventListener("change", applyTheme);
 applyTheme();
 
+// ---------- explorer's passport ----------
+const PASS = (() => {
+  const KEY = "fk-passport-v1";
+  const def = () => ({ visited: [], answered: 0, right: 0, streak: 0, best: 0, daily: {} });
+  let p;
+  try { p = Object.assign(def(), JSON.parse(store.get(KEY) || "{}")); } catch { p = def(); }
+  if (!Array.isArray(p.visited)) p.visited = [];
+  const save = () => { try { store.set(KEY, JSON.stringify(p)); } catch {} };
+  const RANKS = [[0, "Initiate"], [5, "Seeker"], [15, "Archivist"], [30, "Skeptic"], [60, "Heretic"], [100, "Illuminatus"]];
+  const score = () => p.visited.length * 2 + p.right * 3 + Object.keys(p.daily || {}).length * 10;
+  const rank = () => { const s = score(); let r = RANKS[0][1]; for (const [min, name] of RANKS) if (s >= min) r = name; return r; };
+  const render = () => {
+    const html = `<div><span class="status">Explorer's Passport</span><div class="rank">${rank()}</div></div>
+      <div class="pstats"><span><b>${p.visited.length}</b>/${VIEWS.length - 2} sections explored</span><span><b>${p.right}</b>/${p.answered} claims called</span><span>Streak <b>${p.streak}</b> (best <b>${p.best}</b>)</span></div>`;
+    ["passport", "play-passport"].forEach((id) => { const el = $(id); if (el) el.innerHTML = html; });
+  };
+  return {
+    data: p,
+    visit(v) { if (v && v !== "home" && v !== "play" && !p.visited.includes(v)) { p.visited.push(v); save(); render(); } },
+    record(ok) { p.answered++; if (ok) { p.right++; p.streak++; if (p.streak > p.best) p.best = p.streak; } else p.streak = 0; save(); render(); },
+    markDaily(key, sc) { p.daily[key] = sc; save(); render(); },
+    render,
+  };
+})();
+
 // ---------- routing ----------
-const VIEWS = ["home", "dante", "egypt", "phoenicia", "mesopotamia", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "library", "copied", "religions", "philosophy", "lost", "conspiracies", "arcs", "timeline", "verse", "path", "ladder", "myths", "theories", "map", "canon", "history", "people", "translations", "numbers", "codes"];
-const INIT = { home: initHome, egypt: initEgypt, phoenicia: initPhoenicia, mesopotamia: initMesopotamia, cults: initCults, kabbalah: initKabbalah, americas: initAmericas, olmec: initOlmec, maya: initMaya, ufo: initUfo, north: initNorth, aliens: initAliens, dante: initDante, arcs: initArcs, verse: () => showVerse(parseRef($("verse-in").value)), path: runPath, ladder: initLadder, myths: initMyths, theories: initTheories, map: initMap, canon: initCanon, history: initHistory, library: initLibrary, copied: initCopied, religions: initReligions, philosophy: initPhilosophy, lost: initLost, traditions: initTraditions, conspiracies: initConspiracies, timeline: initTimeline, people: initPeople, translations: initTranslations, numbers: initNumbers, codes: runCodes };
+const VIEWS = ["home", "play", "dante", "egypt", "phoenicia", "mesopotamia", "east", "africa", "banned", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "library", "copied", "religions", "philosophy", "lost", "conspiracies", "arcs", "timeline", "verse", "path", "ladder", "myths", "theories", "map", "canon", "history", "people", "translations", "numbers", "codes"];
+const INIT = { home: initHome, play: initPlay, egypt: initEgypt, phoenicia: initPhoenicia, mesopotamia: initMesopotamia, east: initEast, africa: initAfrica, banned: initBanned, cults: initCults, kabbalah: initKabbalah, americas: initAmericas, olmec: initOlmec, maya: initMaya, ufo: initUfo, north: initNorth, aliens: initAliens, dante: initDante, arcs: initArcs, verse: () => showVerse(parseRef($("verse-in").value)), path: runPath, ladder: initLadder, myths: initMyths, theories: initTheories, map: initMap, canon: initCanon, history: initHistory, library: initLibrary, copied: initCopied, religions: initReligions, philosophy: initPhilosophy, lost: initLost, traditions: initTraditions, conspiracies: initConspiracies, timeline: initTimeline, people: initPeople, translations: initTranslations, numbers: initNumbers, codes: runCodes };
 const rendered = {};
 let curView = null;
 function route() {
@@ -1061,6 +1198,7 @@ function route() {
   curView = name;
   closeMenu();
   setNavCurrent(name);
+  PASS.visit(name);
   document.title = name === "home" ? "Forbidden Knowledge" : `${VIEW_INFO[name][0]} · Forbidden Knowledge`;
   // Home needs no data, so it shows while the Bible loads
   $("loading").hidden = !!D || name === "home";
@@ -1071,54 +1209,68 @@ function route() {
   else if (name === "arcs") drawArcs();
   else if (name === "history") drawPopes();
   else if (name === "map") drawMap();
+  else if (name === "lost" && typeof drawWorldMysteries === "function") drawWorldMysteries();
   else if (name === "timeline") tlUpdate();
+  if (name === "play" && arg && typeof openPlayTab === "function") openPlayTab(arg);
   enhance(name);
-  if (arg && name !== "verse") requestAnimationFrame(() => focusTarget(decodeURIComponent(arg)));
+  if (arg && name !== "verse" && name !== "play") requestAnimationFrame(() => focusTarget(decodeURIComponent(arg)));
   else if (changed) window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 function go(view) { if (location.hash !== "#" + view) location.hash = view; else route(); }
 
 // ---------- navigation ----------
-const NAV = { primary: ["timeline"], ancient: ["mesopotamia", "egypt", "phoenicia", "cults", "north", "olmec", "maya", "americas", "lost", "aliens"], hidden: ["traditions", "kabbalah", "conspiracies", "ufo", "dante"], faiths: ["religions", "library", "copied", "canon", "history", "philosophy"], bible: ["myths", "theories", "people", "map", "numbers", "translations"], tools: ["verse", "arcs", "path", "ladder", "codes"] };
-const NAV_ORDER = Object.values(NAV).flat();
-const MENUS = { ancient: "Ancient World", hidden: "Hidden Knowledge", faiths: "Faiths & Texts", bible: "The Bible", tools: "Tools & Games" };
+const NAV = {
+  primary: ["timeline", "play"],
+  ancient: ["mesopotamia", "egypt", "phoenicia", "east", "africa", "cults", "north", "olmec", "maya", "americas"],
+  unexplained: ["lost", "aliens", "ufo", "conspiracies"],
+  hidden: ["banned", "traditions", "kabbalah", "dante"],
+  faiths: ["religions", "library", "copied", "canon", "history", "philosophy"],
+  bible: ["myths", "theories", "people", "map", "numbers", "translations"],
+  tools: ["play", "ladder", "codes", "verse", "arcs", "path"],
+};
+const NAV_ORDER = [...new Set(Object.values(NAV).flat())];
+const MENUS = { ancient: "Ancient World", unexplained: "Unexplained", hidden: "Esoteric & Banned", faiths: "Faiths & Texts", bible: "The Bible", tools: "Tools & Games" };
 // [title, one line, image in img/, glyph when there is no image]
 const VIEW_INFO = {
   home: ["Home", "Start here"],
-  timeline: ["Timeline", "Eleven thousand years on a map that flies as you scroll", "nebra"],
-  lost: ["Lost Worlds", "Atlantis, Giza, lost technology and giants: real finds and wild theories, each with a verdict", "atlantis"],
-  egypt: ["Ancient Egypt", "The gods, the Book of the Dead and its 42 denials, the Mysteries of Isis, and what is really under Giza", "judgement"],
-  phoenicia: ["Phoenicians", "The people who gave the world its alphabet, Tyrian purple and Carthage, and the Bible's Tyre", "tyreships"],
+  play: ["Play", "Daily 5 challenge, Real or Myth, Older or Younger, Guess the Text, and Artifact or Hoax", "flammarion"],
+  timeline: ["Timeline", "Twenty-three thousand years on a map that flies as you scroll", "nebra"],
+  lost: ["Lost Worlds", "Atlantis, Giza, claimed vs. dated ages, a world mysteries map and giants: each with a verdict", "atlantis"],
+  egypt: ["Ancient Egypt", "The gods, a hieroglyph cartouche writer, the Book of the Dead's 42 denials and what is under Giza", "judgement"],
+  phoenicia: ["Phoenicians", "The alphabet traced into Hebrew, Greek and Latin, a Phoenician name writer, Carthage and Tyre", "tyreships"],
   mesopotamia: ["Mesopotamia", "Sumer, Babylon and Assyria: the first writing, the first flood story, the Tower of Babel and the Anunnaki", "babel"],
+  east: ["India & China", "Indus Valley, vimanas, Ashoka's Nine Unknown, Qin's mercury tomb, Chinese pyramids, I Ching and Yonaguni", "buddha"],
+  africa: ["Africa & Pacific", "Sudan's pyramids, Ethiopia's Ark, Great Zimbabwe, Timbuktu, Easter Island, Nan Madol, Gunung Padang and Malta", "ark"],
+  banned: ["Banned & Undeciphered", "Voynich, Library of Alexandria, the Index of Banned Books, Codex Gigas, Piri Reis, Linear A, Tarot and grimoires", "voynich"],
   cults: ["Mystery Cults", "Eleusis, Orpheus, Pythagoras, the Oracle of Delphi, Zoroaster, the Magi and Mithras", "delphi"],
-  kabbalah: ["Kabbalah", "The Tree of Life, the Zohar, God's 72 names and gematria, from Safed to the red string", null, "כתר"],
+  kabbalah: ["Kabbalah", "The Tree of Life, the Zohar, God's 72 names and gematria, from Safed to the red string", "sefirot"],
   olmec: ["The Olmec", "Colossal stone heads, the oldest writing in the Americas, the first rubber, and the “mother culture” argument", "olmec"],
   maya: ["The Maya", "The Long Count calendar and 2012, the script that was read, the collapse that wasn't, and the cities under the jungle", "pakalmask"],
   americas: ["The Americas", "Nazca, Teotihuacan's mercury, the Aztecs, the mound builders, and who reached America first", "whitesands"],
   north: ["Celts & Norse", "Stonehenge, the Druids, Odin on the tree, the runes, and the Vikings' missing horns", "stonehenge"],
-  dante: ["Dante's Afterlife", "Hell's nine circles, Purgatory's mountain and Heaven's spheres, and how much of “Hell” is Dante's", "dlucifer"],
+  dante: ["Dante's Afterlife", "Hell's nine circles, a Circle-of-Hell sorter, Purgatory, Heaven, and how much of “Hell” is Dante's", "dlucifer"],
   copied: ["Who Copied Whom", "Hammurabi, Gilgamesh, Amenemope, Enoch, the Bible, the Quran, the Book of Mormon and Dante: who drew on whom, and where it is only claimed", "floodtablet"],
   ufo: ["UFOs & UAP", "Roswell, the Navy's Tic Tac, Tehran, Rendlesham and Congress: what is explained, what is disputed, what is still open", "battlela"],
   aliens: ["Ancient Aliens", "Pakal's “astronaut”, Baalbek, the Dogon, Ezekiel's wheel, Roswell: every claim checked", "baalbek"],
   traditions: ["Secret Traditions", "Alchemists, Gnostics, Templars, Rosicrucians, Masons and the Illuminati, and what really links them", "khunrath"],
   conspiracies: ["Conspiracies", "The Illuminati, the Protocols, Bible Mandela effects and two thousand years of antichrists", "seal"],
-  library: ["Library", "Gilgamesh, the Book of the Dead, the Tao, the Gita, the Quran and more, with the threads between them", "thomas"],
-  religions: ["Religions", "How the world believes, with the Quran and the Book of Mormon beside the Bible", null, "✡ ✝ ☪ ☸ ॐ"],
+  library: ["Library", "Gilgamesh, the Book of the Dead, the Tao, the Gita, the Quran, Dante and more, with the threads between them", "thomas"],
+  religions: ["Religions", "How the world believes, with the Quran and the Book of Mormon beside the Bible", "buddha"],
   philosophy: ["Philosophy", "Pascal's wager, the great arguments, and quotes nobody actually said", "athens"],
   canon: ["Beyond the Canon", "Enoch, Thomas, Mary and the books left out of the Bible", "abraxas"],
   history: ["History", "Popes, relics, orders and the legends around them", "templars"],
-  arcs: ["Arcs", "Every cross-reference in the Bible as one picture"],
-  verse: ["Verse", "Any verse with its strongest cross-references"],
-  path: ["Path", "The shortest chain of references between two verses"],
-  ladder: ["Ladder", "A daily puzzle: climb from one verse to another"],
-  myths: ["Myths", "Things people think the Bible says, checked against the text", null, "?!"],
-  theories: ["Theories", "Scholars' theories about who wrote what, tested on the text", null, "⌥"],
-  map: ["Map", "Every place the Bible names, on one map", null, "⌖"],
-  people: ["People", "Lifespans, two genealogies of Jesus and every family tree", null, "⚭"],
-  translations: ["Translations", "Six public-domain English Bibles side by side", null, "A ⇄ B"],
-  numbers: ["Numbers", "Number words, gematria, ciphers and 666", null, "666"],
-  codes: ["Code Breaker", "Bible codes, with the odds of finding them by chance"],
+  arcs: ["Arcs", "Every cross-reference in the Bible as one picture", "kjv"],
+  verse: ["Verse", "Any verse with its strongest cross-references", "isaiah"],
+  path: ["Path", "The shortest chain of references between two verses", "patmos"],
+  ladder: ["Ladder", "A daily puzzle: climb from one verse to another", "jerome"],
+  myths: ["Myths", "Things people think the Bible says, checked against the text", "eve"],
+  theories: ["Theories", "Scholars' theories about who wrote what, tested on the text", "vaticanus"],
+  map: ["Map", "Every place the Bible names, on one map", "piri"],
+  people: ["People", "Lifespans, two genealogies of Jesus and every family tree", "abraham"],
+  translations: ["Translations", "Six public-domain English Bibles side by side", "jerome"],
+  numbers: ["Numbers", "Number words, gematria, ciphers and 666", "voynich"],
+  codes: ["Code Breaker", "Bible codes, with the odds of finding them by chance", "voynich"],
 };
 const chev = '<span class="chev" aria-hidden="true">▼</span>';
 $("tabs").innerHTML = `<a href="#home" data-view="home">Home</a>${NAV.primary.map((v) => `<a href="#${v}" data-view="${v}">${VIEW_INFO[v][0]}</a>`).join("")}${Object.entries(MENUS).map(([k, l]) => `<button type="button" class="navmenu" data-menu="${k}" aria-expanded="false" aria-controls="menupanel"><span class="ml">${l}</span>${chev}</button>`).join("")}`;
@@ -1227,12 +1379,21 @@ function focusTarget(id) {
 
 // ---------- search ----------
 // History redraws its canvas when shown, so it is safe to render while hidden; canvas views without a redraw are left out
-const SEARCHABLE = ["lost", "dante", "egypt", "phoenicia", "mesopotamia", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "conspiracies", "religions", "philosophy", "theories", "canon", "history"];
+const SEARCHABLE = ["lost", "east", "africa", "banned", "dante", "egypt", "phoenicia", "mesopotamia", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "conspiracies", "religions", "philosophy", "theories", "canon", "history"];
 // Render the card views in the background so search and the home page can see every card
 function warmViews() {
   if (!D) return;
   for (const v of SEARCHABLE) if (!rendered[v]) { rendered[v] = true; try { INIT[v](); } catch (e) { rendered[v] = false; console.warn("could not render", v, e); } enhance(v); }
 }
+function surpriseMe() {
+  if (!D) { toast("Loading claims…"); return; }
+  warmViews();
+  const pool = SEARCHABLE.flatMap((v) => cardsIn($("v-" + v)).map((c) => [v, c.id])).filter(([, id]) => id);
+  if (!pool.length) return;
+  const [v, id] = pool[Math.floor(Math.random() * pool.length)];
+  location.hash = `${v}/${id}`;
+}
+$("rand-btn").onclick = surpriseMe;
 const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const strip = (s) => s.replace(/<[^>]+>/g, "");
 let SIDX = null, SRES = [], SSEL = 0;
@@ -1315,6 +1476,26 @@ document.addEventListener("keydown", (ev) => {
 document.addEventListener("click", (ev) => { if (ev.target.closest("[data-search]")) openSearch(); });
 
 // ---------- home ----------
+const TRAILS = [
+  ["The Flood Across Five Cultures", "Trace the deluge story from Sumerian clay tablets to Genesis, the Quran, and modern “lost civilization” claims.", [["mesopotamia", "Atrahasis & Gilgamesh"], ["copied", "Who Copied Whom"], ["library", "Flood parallels"], ["myths", "Noah's ark myth"], ["lost", "Lost civilizations"]]],
+  ["The Real History of Hell & Satan", "How much of modern Hell comes from the Bible, and how much was invented by Dante, Milton, and translations?", [["dante", "Dante's 9 circles"], ["translations", "Where “hell” comes from"], ["myths", "Lucifer in Isaiah"], ["conspiracies", "Antichrists"], ["canon", "1 Enoch's Watchers"]]],
+  ["Pyramids & Megaliths Around the World", "Compare Giza, Sudan's 200+ pyramids, Maya temples, Malta, Stonehenge, and the claimed-vs-dated age chart.", [["lost", "Claimed vs. dated ages"], ["egypt", "Under Giza"], ["africa", "Kush & Malta"], ["maya", "Maya cities"], ["aliens", "Baalbek's stones"]]],
+  ["Forgeries That Fooled the World", "From the Kensington Runestone and Iolo Morganwg's Druids to the Gospel of Jesus' Wife and the Protocols.", [["banned", "Voynich & Piri Reis"], ["north", "Forged Druid ritual"], ["canon", "Gospel of Jesus' Wife"], ["conspiracies", "The Protocols"], ["history", "Pope Joan & relics"]]],
+  ["Forbidden Scripts & Burned Libraries", "Undeciphered manuscripts, the real fate of Alexandria, Landa's bonfire of Maya codices, and the Church's Index.", [["banned", "Banned & Undeciphered"], ["maya", "Maya script"], ["phoenicia", "The first alphabet"], ["egypt", "Hieroglyph cartouche"], ["east", "Indus Valley script"]]],
+  ["Secret Societies: Fact vs. Fiction", "Follow the solid historical links—and the dashed invented ones—from alchemists and Templars to Masons and Illuminati.", [["traditions", "Lineage chart"], ["conspiracies", "Bavarian Illuminati"], ["history", "Knights Templars"], ["kabbalah", "Tree of Life"], ["cults", "Eleusis & Mithras"]]],
+];
+let homeTab = "all";
+function renderHomeTiles() {
+  const tile = (v) => { const [t, d, img, glyph] = VIEW_INFO[v]; return `<a class="tile" href="#${v}"><div class="pic${img ? "" : " glyph"}"${img ? ` style="background-image:url(img/${img}.jpg)"` : ""} aria-hidden="true">${img ? "" : glyph}</div><div class="txt"><b>${t}</b><span>${d}</span></div></a>`; };
+  const groups = ["ancient", "unexplained", "hidden", "faiths", "bible"];
+  const tabs = [["all", "All sections"], ...groups.map((k) => [k, MENUS[k]])];
+  $("home-tabs").innerHTML = tabs.map(([k, l]) => `<button type="button" class="chip" data-ht="${k}" aria-pressed="${homeTab === k}">${l}</button>`).join("");
+  const shownGroups = homeTab === "all" ? groups : [homeTab];
+  $("home-tiles").innerHTML = (homeTab === "all" ? `<div class="tiles">${NAV.primary.map(tile).join("")}</div>` : "") +
+    shownGroups.map((k) => `<h4 class="grp">${MENUS[k]}</h4><div class="tiles">${NAV[k].map(tile).join("")}</div>`).join("");
+  const total = NAV.primary.length + groups.reduce((s, k) => s + NAV[k].length, 0);
+  $("home-sec-count").textContent = `${total} sections`;
+}
 function initHome() {
   const NW_APPS = [
     ["gitGood", "https://gitgood.dev", "Train for the role, not just the interview: practice questions, system design and AI mock interviews for technologists", "gitgood"],
@@ -1326,9 +1507,18 @@ function initHome() {
     ["Zero to Hero", "https://cloud.noblerworks.com", "Free cloud, data, security and AI study guides", "zerotohero"],
     ["Nobler Works", "https://noblerworks.com", "The studio behind all of it, and where to hire us", "noblerworks"],
   ];
-  const tile = (v) => { const [t, d, img, glyph] = VIEW_INFO[v]; return `<a class="tile" href="#${v}"><div class="pic${img ? "" : " glyph"}"${img ? ` style="background-image:url(img/${img}.jpg)"` : ""} aria-hidden="true">${img ? "" : glyph}</div><div class="txt"><b>${t}</b><span>${d}</span></div></a>`; };
-  $("home-tiles").innerHTML = `<div class="tiles">${NAV.primary.map(tile).join("")}</div>` + ["ancient", "hidden", "faiths", "bible"].map((k) => `<h4 class="grp">${MENUS[k]}</h4><div class="tiles">${NAV[k].map(tile).join("")}</div>`).join("");
-  $("home-tools").innerHTML = NAV.tools.map((v) => `<a href="#${v}"><b>${VIEW_INFO[v][0]}</b><span>${VIEW_INFO[v][1]}</span></a>`).join("");
+  PASS.render();
+  $("hero-rand").onclick = surpriseMe;
+  $("home-playstrip").innerHTML = [
+    ["Daily challenge", "Daily 5 Quiz", "Five mixed questions across ancient history, myths, dates and sacred texts.", "#play/daily"],
+    ["Streak game", "Older or Younger?", "Which came first—Newgrange or Giza? Hammurabi or Book of the Dead?", "#play/older"],
+    ["13 texts", "Guess the Text", "Read a passage from Gilgamesh to Dante and name the book.", "#play/text"],
+    ["Visual quiz", "Artifact or Hoax?", "Inspect famous relics and manuscripts: real, disputed, or forgery?", "#play/artifact"],
+  ].map(([k, t, d, href]) => `<a class="playcard" href="${href}"><span class="k">${k}</span><b>${t}</b><span>${d}</span></a>`).join("");
+  $("home-trails").innerHTML = TRAILS.map(([t, d, stops]) => `<div class="trail"><h4>${t}</h4><p>${d}</p><div class="stops">${stops.map(([v, l]) => `<a href="#${v}">${l}</a>`).join("")}</div></div>`).join("");
+  renderHomeTiles();
+  $("home-tabs").onclick = (ev) => { const b = ev.target.closest("button[data-ht]"); if (!b) return; homeTab = b.dataset.ht; renderHomeTiles(); };
+  $("home-tools").innerHTML = NAV.tools.map((v) => `<a href="#${v}"><b>${VIEW_INFO[v][0]}</b><span>${VIEW_INFO[v][1]}</span></a>`).join("") + `<a href="read/"><b>Read the KJV ↗</b><span>All 1,189 static chapters with top cross-references</span></a>`;
   $("home-apps").innerHTML = NW_APPS.map(([n, u, d, img]) => `<a class="tile" href="${u}" target="_blank" rel="noopener" style="grid-template-rows:auto 1fr"><div class="pic" style="background-image:url(img/app-${img}.jpg);filter:none;height:auto;min-height:0;aspect-ratio:1200/630" aria-hidden="true"></div><div class="txt"><b>${n} ↗</b><span>${d}</span></div></a>`).join("");
   homeData();
 }
@@ -1342,6 +1532,7 @@ function homeData() {
   $("st-claims").textContent = fmt(judged.length);
   $("st-verses").textContent = fmt(D.N);
   $("st-xrefs").textContent = fmt(D.E);
+  GAME.judged = judged;
   GAME.all = judged.filter(([, c]) => verdictOf(c) !== "part");
   nextClaim();
 }
@@ -1349,7 +1540,7 @@ function nextClaim() {
   if (!GAME.pool.length) GAME.pool = GAME.all.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const [v, c] = (GAME.cur = GAME.pool.pop());
   $("game").innerHTML = `<span class="where">From ${VIEW_INFO[v][0]}</span><p class="q">${esc(c.querySelector(":scope > h4").textContent)}</p>
-    <div class="row"><button type="button" data-g="true">Real</button><button type="button" class="ghost" data-g="myth">Myth</button><span class="score">${GAME.n ? `${GAME.right} of ${GAME.n} right` : "Real history, or a myth?"}</span></div><div class="ans" id="game-ans" aria-live="polite"></div>`;
+    <div class="row"><button type="button" data-g="true">Real</button><button type="button" class="ghost" data-g="myth">Myth</button><span class="score">${GAME.n ? `${GAME.right} of ${GAME.n} right · Streak ${PASS.data.streak}` : "Real history, or a myth?"}</span></div><div class="ans" id="game-ans" aria-live="polite"></div>`;
 }
 $("game").addEventListener("click", (ev) => {
   const b = ev.target.closest("button");
@@ -1358,9 +1549,10 @@ $("game").addEventListener("click", (ev) => {
   if (!b.dataset.g || $("game-ans").innerHTML) return;
   const [v, c] = GAME.cur, ok = verdictOf(c) === b.dataset.g, p = c.querySelector(":scope > p");
   GAME.n++; if (ok) GAME.right++;
+  PASS.record(ok);
   $("game").querySelectorAll("button[data-g]").forEach((x) => { x.disabled = true; });
-  $("game").querySelector(".score").textContent = `${GAME.right} of ${GAME.n} right`;
-  $("game-ans").innerHTML = `<div class="row"><strong>${ok ? "Right." : "Not quite."}</strong>${c.querySelector(":scope > .pill").outerHTML}</div>${p ? `<p>${p.innerHTML}</p>` : ""}<div class="row"><button type="button" data-next="1">Next claim</button><a class="ref" href="#${v}/${c.id}">Read the card</a></div>`;
+  $("game").querySelector(".score").textContent = `${GAME.right} of ${GAME.n} right · Streak ${PASS.data.streak}`;
+  $("game-ans").innerHTML = `<div class="row"><strong>${ok ? "Right." : "Not quite."}</strong>${c.querySelector(":scope > .pill").outerHTML}</div>${p ? `<p>${p.innerHTML}</p>` : ""}<div class="row"><button type="button" data-next="1">Next claim</button><a class="ref" href="#${v}/${c.id}">Read the card</a><a class="ref" href="#play/rom">Full game &amp; 10-card sprint →</a></div>`;
 });
 
 // ---------- arcs ----------
@@ -1678,7 +1870,8 @@ const pill = ([label, cls]) => `<span class="pill v-${cls}" style="justify-self:
 function card(m) {
   const body = typeof m.b === "function" ? m.b() : m.b;
   const ev = m.e ? `<div class="ev">${m.e[0]}: <strong class="num">${fmt(countRx(m.e[1], m.e[2], m.e[3]))}</strong></div>` : "";
-  return `<div class="card">${m.img ? fig(m.img) : ""}${pill(m.v)}<h4>${m.c}</h4><p>${body}</p>${m.list ? `<ul>${m.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${(m.r || []).map((r) => quote(...r)).join("")}${ev}</div>`;
+  const also = m.also ? `<div class="also"><span class="al">See also</span>${m.also.map(([v, l]) => `<a href="#${v}">${l}</a>`).join("")}</div>` : "";
+  return `<div class="card">${m.img ? fig(m.img) : ""}${pill(m.v)}<h4>${m.c}</h4><p>${body}</p>${m.list ? `<ul>${m.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}${(m.r || []).map((r) => quote(...r)).join("")}${ev}${also}</div>`;
 }
 
 // ---------- ladder ----------
@@ -2091,9 +2284,11 @@ const STEPS = [
   { y: -21000, d: "c. 21,000 BC", era: "Ice Age", t: "Footprints at White Sands", img: "whitesands", b: "On the muddy shore of a lake in what is now New Mexico, people walk, run and carry children past mammoths and giant ground sloths, while ice sheets cover Canada. Their footprints at White Sands are dated 21,000 to 23,000 years old by seeds, pollen and mud, three methods in three labs: some 9,000 years before the Clovis people long held to be the first Americans.", pins: [["White Sands", -106.17, 32.78]], span: 16, go: ["americas", "The Americas"] },
   { y: -9500, d: "c. 9500 BC", era: "Before farming", t: "Göbekli Tepe", img: "gobekli", b: "Hunter-gatherers raise rings of carved stone pillars on a hill in south-east Turkey, seven thousand years before Stonehenge's stones and before farming, pottery or writing. It was never alone: Karahan Tepe nearby has its own pillars and carved heads, and villages on the Tigris such as Körtik Tepe are older still.", pins: [["Göbekli Tepe", 38.922, 37.223]], span: 16, go: ["lost", "Lost civilizations"] },
   { y: -5000, d: "c. 5000 BC", era: "The first metal", t: "Fire turns rock into metal", img: "malachite", b: "At Belovode in Serbia, people smelt copper out of green malachite: the oldest securely dated smelting anywhere. Genesis credits the first smith, Tubal-cain, to the line of Cain, and 1 Enoch says a fallen angel taught the art.", pins: [["Belovode", 21.416, 44.328]], span: 12, go: ["traditions", "Secret Traditions"] },
+  { y: -3600, d: "c. 3600 BC", era: "Megaliths", t: "Malta's stone temples", b: "On Malta and Gozo, Neolithic builders raise Ġgantija and carve the three-level underground Hypogeum—roughly a thousand years before the Great Pyramid of Giza and Stonehenge.", pins: [["Malta", 14.51, 35.87]], span: 8, go: ["africa", "Africa & Pacific"] },
   { y: -3200, d: "c. 3200 BC", era: "Sumer", t: "Writing begins", img: "babel", b: "At Uruk in southern Iraq, accountants press marks into clay to count grain, beer and sheep. Within a few centuries the marks become cuneiform, the first full writing, and with it come the first literature: hymns, laws, and the stories of Gilgamesh and the flood.", pins: [["Uruk", 45.637, 31.322], ["Ur", 46.103, 30.963]], span: 4, go: ["mesopotamia", "Mesopotamia"] },
   { y: -3000, d: "c. 3000–1500 BC", era: "Stone circles", t: "Stonehenge", img: "stonehenge", b: "On Salisbury Plain, farmers begin a circle that will take 1,500 years to finish, with bluestones dragged from Wales and an altar stone from the far north of Scotland. It lines up with the midsummer sunrise. Ireland's Newgrange, built about 3200 BC, catches the midwinter one.", pins: [["Stonehenge", -1.826, 51.179], ["Newgrange", -6.475, 53.694]], span: 9, go: ["north", "Celts & Norse"] },
-  { y: -2560, d: "c. 2560 BC", era: "Egypt", t: "The Great Pyramid", img: "roberts", b: "Pharaoh Khufu's pyramid rises at Giza, more than a thousand years before any date proposed for the Exodus. The Bible never mentions pyramids, and the builders were Egyptian work crews housed in a town beside the site.", pins: [["Giza", 31.134, 29.979]], span: 9, go: ["mysteries", "Egypt in the Bible"] },
+  { y: -2560, d: "c. 2560 BC", era: "Egypt", t: "The Great Pyramid", img: "roberts", b: "Pharaoh Khufu's pyramid rises at Giza, more than a thousand years before any date proposed for the Exodus. The Bible never mentions pyramids, and the builders were Egyptian work crews housed in a town beside the site.", pins: [["Giza", 31.134, 29.979]], span: 9, go: ["egypt", "Egypt in the Bible"] },
+  { y: -2500, d: "c. 2500 BC", era: "Indus Valley", t: "Mohenjo-daro & Harappa", img: "buddha", b: "In today's Pakistan and north-west India, the Indus Valley civilisation builds grid-planned brick cities with covered sewers and leaves an undeciphered script on thousands of tiny steatite seals.", pins: [["Mohenjo-daro", 68.14, 27.32]], span: 14, go: ["east", "India & China"] },
   { y: -2350, d: "c. 2350 BC", era: "Egypt", t: "Egypt's oldest religious writing", img: "judgement", b: "Inside the pyramid of King Unas at Saqqara, spells for the king's journey to the stars are carved on the walls: the Pyramid Texts, the oldest religious writing known from Egypt. A thousand years later they have grown into the Book of the Dead, sold to anyone who can pay, with its weighing of the heart.", pins: [["Saqqara", 31.216, 29.871]], span: 4, go: ["egypt", "Ancient Egypt"] },
   { y: -1900, d: "c. 2000–1800 BC (traditional)", era: "The patriarchs", t: "Abraham leaves Ur", img: "abraham", b: "Genesis follows Abram from Ur of the Chaldees to Harran, into Canaan, and down to Egypt in a famine. The date comes from adding up the ages in Genesis; no inscription names Abraham.", pins: [["Ur", 46.103, 30.962], ["Harran", 39.031, 36.865], ["Shechem", 35.281, 32.213], ["Egypt", 31.3, 30.1]], route: true, r: [["Gen", 12, 1], ["Gen", 12, 10]], books: ["Gen"] },
   { y: -1800, d: "c. 1800 BC", era: "Mesopotamia", t: "Gilgamesh and the flood", img: "floodtablet", b: "Old Babylonian scribes copy the Epic of Gilgamesh, the hero-king of Uruk. Its later Tablet XI tells of Utnapishtim, warned by a god to build a boat before a great flood, who sends out a dove, a swallow and a raven.", pins: [["Uruk", 45.64, 31.32], ["Nineveh", 43.152, 36.359]], r: [["Gen", 8, 7]], go: ["religions", "One idea, many traditions"] },
@@ -2115,7 +2310,8 @@ const STEPS = [
   { y: -500, d: "551–479 BC", era: "Axial Age", t: "Confucius", img: "confucius", b: "In the state of Lu, Confucius teaches ritual, loyalty and reciprocity: “What you do not want done to yourself, do not do to others.” His followers collect his sayings as the <em>Analects</em>.", pins: [["Qufu", 116.99, 35.58]], span: 8 },
   { y: -450, d: "5th century BC", era: "Axial Age", t: "The Buddha", img: "buddha", b: "Siddhartha Gautama, born at Lumbini, reaches awakening under a tree at Bodh Gaya and teaches a path out of suffering. His dates are uncertain; most scholars place his death around 400 BC.", pins: [["Lumbini", 83.276, 27.469], ["Bodh Gaya", 84.991, 24.696]], span: 6, go: ["religions", "The world's religions"] },
   { y: -250, d: "3rd century BC", era: "Second Temple", t: "The Septuagint and Enoch", img: "vaticanus", b: "Jewish scholars in Alexandria translate the Law into Greek, the Septuagint. Around the same time the Book of the Watchers, the oldest part of 1 Enoch, expands Genesis 6's story of angels and giants.", pins: [["Alexandria", 29.919, 31.2], ["Jerusalem", 35.235, 31.778]], r: [["Gen", 6, 4]], go: ["canon", "Beyond the Canon"] },
-  { y: -125, d: "c. 125 BC", era: "Second Temple", t: "The Great Isaiah Scroll", img: "isaiah", b: "A scribe copies all of Isaiah on a scroll that ends up hidden in a cave by Qumran, on the Dead Sea. It is about a thousand years older than the Hebrew manuscripts behind the KJV, and agrees closely with them.", pins: [["Qumran", 35.459, 31.741]], span: 0.7, r: [["Isa", 40, 8]], go: ["mysteries", "What the Dead Sea Scrolls changed"] },
+  { y: -210, d: "210 BC", era: "Qin China", t: "Qin Shi Huang's mercury tomb", img: "confucius", b: "China's first emperor is buried near Xi'an behind an army of terracotta soldiers. Historian Sima Qian says rivers of mercury map the empire inside; modern soil tests confirm striking mercury anomalies above the unopened mound.", pins: [["Xi'an", 109.25, 34.38]], span: 14, go: ["east", "India & China"] },
+  { y: -125, d: "c. 125 BC", era: "Second Temple", t: "The Great Isaiah Scroll", img: "isaiah", b: "A scribe copies all of Isaiah on a scroll that ends up hidden in a cave by Qumran, on the Dead Sea. It is about a thousand years older than the Hebrew manuscripts behind the KJV, and agrees closely with them.", pins: [["Qumran", 35.459, 31.741]], span: 0.7, r: [["Isa", 40, 8]], go: ["canon", "What the Dead Sea Scrolls changed"] },
   { y: -100, d: "2nd–1st century BC", era: "Lost technology", t: "The Antikythera mechanism", b: "A Greek workshop builds a geared bronze calculator of the heavens, with at least 30 gears, that predicts eclipses. It sinks with a ship off Antikythera and is recovered in 1901. Nothing as intricate is known for a thousand years.", pins: [["Antikythera", 23.31, 35.87]], span: 4, go: ["lost", "Lost technology that was real"] },
   { y: -36, d: "36–32 BC", era: "The Americas", t: "The Long Count", img: "stelec", b: "On a stone at Chiapa de Corzo, and on Stela C at Tres Zapotes, appear the earliest known dates in the Long Count, the day-count that later Maya kings carved on their monuments. The system has a sign for zero. Both stones stand in or near the old Olmec lands.", pins: [["Tres Zapotes", -95.44, 18.46], ["Chiapa de Corzo", -92.99, 16.71]], span: 10, go: ["maya", "The Maya"] },
   { y: -4, d: "c. 4 BC – AD 30", era: "Jesus", t: "Jesus of Nazareth", b: "Born in Bethlehem late in Herod the Great's reign, raised in Nazareth, teaching around the Sea of Galilee, crucified in Jerusalem under Pontius Pilate. The Gospels give no birth date; 25 December came later.", pins: [["Bethlehem", 35.202, 31.705], ["Nazareth", 35.297, 32.699], ["Capernaum", 35.575, 32.881], ["Jerusalem", 35.235, 31.778]], route: true, r: [["Luke", 2, 4], ["Matt", 4, 13]], books: ["Matt", "Mark", "Luke", "John"] },
@@ -2416,8 +2612,86 @@ const LOST_FORBIDDEN = [
   { c: "The Necronomicon", v: ["Fiction", "myth"], b: "The forbidden book of the “mad Arab” Abdul Alhazred was invented by H. P. Lovecraft for his stories, first mentioned in 1924. Several books have since been published under the title." },
 ];
 function cardEn(m) { return card(m).replace(/<\/div>$/, (m.en || []).map(([c, l]) => enochQ(c, l)).join("") + "</div>"); }
+const AGE_CMP = [
+  ["Great Pyramid of Giza", 4580, 12500, "c. 2560 BC (radiocarbon & mason marks) vs. Zep Tepi / Orion claims"],
+  ["Great Sphinx", 4500, 10500, "c. 2500 BC (Khafre) vs. Schoch water-erosion hypothesis"],
+  ["Göbekli Tepe", 11500, 11500, "c. 9600–8200 BC — genuinely Ice Age, no fringe inflation needed"],
+  ["Puma Punku (Tiwanaku)", 1450, 17000, "c. AD 536–600 (radiocarbon) vs. Posnansky's 15,000 BC claim"],
+  ["Baalbek Trilithon", 2000, 11000, "1st c. AD Roman temple vs. pre-flood giant/alien claims"],
+  ["Gunung Padang (Java)", 2500, 27000, "Iron Age/megalithic terrace vs. retracted 2023 'pyramid' claim"],
+  ["Nazca Lines", 2000, 10000, "c. 500 BC–AD 500 (wood stakes & pottery) vs. ancient airstrips"],
+  ["Malta's Ġgantija", 5600, 5600, "c. 3600 BC — genuinely 1,000 years older than Giza & Stonehenge"],
+];
+const WORLD_SITES = [
+  ["Giza & Sphinx", 31.13, 29.98, "true", "c. 2560 BC", "Old Kingdom royal tombs—confirmed by mason marks, Merer's diary and radiocarbon.", "egypt"],
+  ["Göbekli Tepe", 38.92, 37.22, "true", "c. 9600 BC", "Pre-pottery Neolithic hilltop enclosures in Turkey, 6,000 years older than Stonehenge.", "lost"],
+  ["Baalbek", 36.20, 34.01, "true", "1st c. AD", "800-tonne Roman limestone blocks in Lebanon—astonishing human engineering.", "aliens"],
+  ["Babylon", 44.42, 32.54, "true", "c. 1894 BC", "Etemenanki ziggurat (Tower of Babel), Hammurabi's code and Nebuchadnezzar.", "mesopotamia"],
+  ["Delphi", 22.50, 38.48, "true", "c. 800 BC", "Oracle of Apollo built over intersecting geological faults releasing ethylene gas.", "cults"],
+  ["Malta Hypogeum", 14.51, 35.87, "true", "c. 3600 BC", "Underground Neolithic sanctuary and megalithic temples older than the pyramids.", "africa"],
+  ["Stonehenge", -1.83, 51.18, "true", "c. 3000 BC", "Aligned to the solstices; bluestones hauled 225 km from Wales (not built by Druids).", "north"],
+  ["Newgrange", -6.48, 53.69, "true", "c. 3200 BC", "Irish passage tomb lit by the midwinter sunrise—older than Giza.", "north"],
+  ["Derinkuyu", 34.73, 38.37, "true", "c. 800 BC", "Eight-level underground refuge city in Cappadocia for ~20,000 people.", "africa"],
+  ["Aksum (Ark)", 38.72, 14.13, "part", "c. 4th c. AD", "Church of St. Mary of Zion claims to house the biblical Ark of the Covenant.", "africa"],
+  ["Meroë Pyramids", 33.75, 16.94, "true", "c. 700 BC", "Kingdom of Kush in Sudan built ~200+ steep-sided pyramids—more than Egypt.", "africa"],
+  ["Great Zimbabwe", 30.93, -20.27, "true", "c. AD 1100", "Monumental dry-stone Shona capital; colonial 'King Solomon's Mines' myths debunked.", "africa"],
+  ["Timbuktu", -3.00, 16.77, "true", "c. AD 1300", "Medieval West African scholarly hub with hundreds of thousands of manuscripts.", "africa"],
+  ["Mohenjo-daro", 68.14, 27.32, "true", "c. 2500 BC", "Indus Valley metropolis with grid streets and undeciphered script (no 'nuclear war').", "east"],
+  ["Qin Shi Huang Tomb", 109.25, 34.38, "true", "210 BC", "Unopened mausoleum with real soil mercury anomalies matching Sima Qian's account.", "east"],
+  ["Yonaguni", 123.01, 24.43, "part", "Disputed", "Submerged stepped sandstone off Japan—geologists favor natural fractures; some argue carved.", "east"],
+  ["Gunung Padang", 107.06, -6.99, "part", "c. 500 BC?", "Indonesian megalithic terrace; 2023 claim of a 25,000-year pyramid was retracted in 2024.", "africa"],
+  ["Nan Madol", 158.33, 6.84, "true", "c. AD 1200", "Basalt-log canal city built on a coral reef in Pohnpei—not lost Mu.", "africa"],
+  ["Rapa Nui (Moai)", -109.35, -27.11, "true", "c. AD 1250", "Polynesian stone statues and undeciphered rongorongo tablets.", "africa"],
+  ["Nazca Lines", -75.13, -14.74, "true", "c. 200 BC", "Desert geoglyphs scraped by the Nazca culture for ritual processions.", "americas"],
+  ["Tiwanaku / Puma Punku", -68.67, -16.56, "true", "c. AD 550", "Precision H-block andesite masonry in the Andes—dated to AD 536–600.", "americas"],
+  ["Tikal (Maya)", -89.62, 17.22, "true", "c. AD 250", "Classic Maya city-kingdom; LiDAR revealed vast hidden causeways and farms.", "maya"],
+  ["White Sands", -106.35, 32.78, "part", "c. 21,000 BC", "Fossilized human footprints in New Mexico pushing back human arrival in the Americas.", "americas"],
+  ["Roswell", -104.52, 33.39, "part", "1947", "Project Mogul balloon debris plus decades of secrecy and UFO lore.", "ufo"],
+];
+let wmapSel = 0;
+function drawWorldMysteries() {
+  const c = $("wmap-canvas"); if (!c || !D || !D.land) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), W = c.clientWidth || 760, H = 380;
+  c.width = W * dpr; c.height = H * dpr;
+  const ctx = c.getContext("2d"); ctx.scale(dpr, dpr);
+  const P = (lon, lat) => [(lon + 180) / 360 * W, (82 - lat) / 145 * H];
+  ctx.fillStyle = token("--sea"); ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = token("--land"); ctx.strokeStyle = token("--rule"); ctx.lineWidth = 0.7;
+  const path = new Path2D();
+  D.land.land.forEach((r) => { r.forEach(([lon, lat], i) => { const [x, y] = P(lon, lat); i ? path.lineTo(x, y) : path.moveTo(x, y); }); path.closePath(); });
+  ctx.fill(path); ctx.stroke(path);
+  const col = { true: token("--ok"), part: token("--warn"), myth: token("--no") };
+  WORLD_SITES.forEach((s, i) => {
+    const [x, y] = P(s[1], s[2]);
+    ctx.beginPath(); ctx.arc(x, y, i === wmapSel ? 7 : 4.8, 0, Math.PI * 2);
+    ctx.fillStyle = col[s[3]]; ctx.fill();
+    ctx.lineWidth = i === wmapSel ? 2.5 : 1.2; ctx.strokeStyle = token("--surface"); ctx.stroke();
+  });
+  const s = WORLD_SITES[wmapSel];
+  const [sx, sy] = P(s[1], s[2]);
+  ctx.font = "600 12px Geist, system-ui, sans-serif"; ctx.fillStyle = token("--ink");
+  ctx.fillText(s[0], Math.min(W - 140, Math.max(8, sx + 10)), Math.max(16, sy - 6));
+  const vlab = s[3] === "true" ? "Confirmed site" : s[3] === "part" ? "Contested" : "Myth";
+  $("wmap-info").innerHTML = `<div class="card">${pill([`${vlab} · ${s[4]}`, s[3]])}<h4>${esc(s[0])}</h4><p>${s[5]}</p><div><a class="ref" href="#${s[6]}">Explore ${VIEW_INFO[s[6]][0]} →</a></div></div>`;
+}
 function initLost() {
   $("lost-civ").innerHTML = LOST_CIV.map(card).join("");
+  const mxA = 28000, rH = 38;
+  $("age-chart").innerHTML = `<svg viewBox="0 0 760 ${AGE_CMP.length * rH + 34}" role="img" aria-label="Claimed age versus dated age of famous monuments">${AGE_CMP.map(([n, dated, claimed, note], k) => {
+    const y = k * rH + 10, wD = Math.max(4, dated / mxA * 420), wC = Math.max(4, claimed / mxA * 420);
+    return `<text x="200" y="${y + 13}" text-anchor="end" font-size="12" style="fill:var(--ink);font-weight:600">${esc(n)}</text>
+      <rect x="210" y="${y + 2}" width="${wC}" height="10" rx="2" style="fill:var(--no);opacity:.45"><title>Claimed: ~${fmt(claimed)} yrs ago</title></rect>
+      <rect x="210" y="${y + 14}" width="${wD}" height="10" rx="2" style="fill:var(--ok)"><title>Dated: ~${fmt(dated)} yrs ago</title></rect>
+      <text x="${216 + Math.max(wC, wD)}" y="${y + 16}" font-size="11" style="fill:var(--muted)">${fmt(dated)} vs ${fmt(claimed)} yrs</text>`;
+  }).join("")}<text x="210" y="${AGE_CMP.length * rH + 26}" font-size="11" style="fill:var(--muted)">Green: scientific/archaeological age (years before present). Red: popular fringe/claimed age.</text></svg>`;
+  drawWorldMysteries();
+  $("wmap-canvas").onclick = (ev) => {
+    const c = $("wmap-canvas"), r = c.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+    const W = c.clientWidth || 760, H = 380;
+    let best = 0, bd = 1e9;
+    WORLD_SITES.forEach((s, i) => { const x = (s[1] + 180) / 360 * W, y = (82 - s[2]) / 145 * H, d = Math.hypot(x - mx, y - my); if (d < bd) { bd = d; best = i; } });
+    if (bd < 28) { wmapSel = best; drawWorldMysteries(); }
+  };
   $("lost-giza").innerHTML = LOST_GIZA.map(card).join("");
   $("lost-real").innerHTML = LOST_REAL.map(card).join("");
   $("lost-myth").innerHTML = LOST_MYTH.map(card).join("");
@@ -2804,6 +3078,9 @@ async function initEgypt() {
   initEgyptBible();
   $("eg-chrono").innerHTML = chronoStrip(-3200, 700, EG_CHRONO, EG_MARKS, "Egyptian history from 3100 BC to the Arab conquest");
   $("eg-gods").innerHTML = EG_GODS.map(godCard).join("");
+  const HIER = { a: "𓄿", b: "𓃀", c: "𓎡", d: "𓂧", e: "𓇋", f: "𓆑", g: "𓎼", h: "𓉔", i: "𓇋", j: "𓆓", k: "𓎡", l: "𓃭", m: "𓅓", n: "𓈖", o: "𓍯", p: "𓊪", q: "𓈎", r: "𓂋", s: "𓋴", t: "𓏏", u: "𓅱", v: "𓆑", w: "𓅱", x: "𓎡𓋴", y: "𓇌", z: "𓊃" };
+  const updCart = () => { const s = $("eg-cart-in").value.toLowerCase(); let out = ""; for (let i = 0; i < s.length; i++) { if (s.slice(i, i + 2) === "sh") { out += "𓈙"; i++; } else if (s.slice(i, i + 2) === "ch") { out += "𓍿"; i++; } else out += HIER[s[i]] || (s[i] === " " ? " " : ""); } $("eg-cart-out").textContent = out || "𓋹"; };
+  $("eg-cart-in").oninput = updCart; updCart();
   $("eg-book").innerHTML = EG_BOOK.map(cardImg).join("");
   $("eg-myst").innerHTML = EG_MYST.map(cardImg).join("");
   $("eg-giza").innerHTML = EG_GIZA.map(cardImg).join("");
@@ -2821,6 +3098,9 @@ async function initEgypt() {
 function initPhoenicia() {
   $("ph-chrono").innerHTML = chronoStrip(-1600, -100, PH_CHRONO, PH_MARKS, "Phoenician history from 1550 BC to the fall of Carthage");
   $("ph-abc").innerHTML = `<thead><tr><th>Phoenician</th><th>Name</th><th>Meaning</th><th>Hebrew</th><th>Greek</th><th>Latin</th></tr></thead><tbody>${PH_ABC.map(([p, n, m, h, g, l]) => `<tr><td class="phx">${p}</td><td>${n}</td><td class="status">${m}</td><td class="heb">${h}</td><td>${g}</td><td>${l}</td></tr>`).join("")}</tbody>`;
+  const PHM = { a: "𐤀", b: "𐤁", c: "𐤂", d: "𐤃", e: "𐤄", f: "𐤅", g: "𐤂", h: "𐤇", i: "𐤉", j: "𐤉", k: "𐤊", l: "𐤋", m: "𐤌", n: "𐤍", o: "𐤏", p: "𐤐", q: "𐤒", r: "𐤓", s: "𐤔", t: "𐤕", u: "𐤅", v: "𐤅", w: "𐤅", x: "𐤎", y: "𐤉", z: "𐤆" };
+  const updPh = () => { const s = $("ph-name-in").value.toLowerCase(); $("ph-name-out").textContent = [...s].map((ch) => PHM[ch] || (ch === " " ? " · " : "")).join("") || "𐤀"; };
+  $("ph-name-in").oninput = updPh; updPh();
   $("ph-cards").innerHTML = PH_CARDS.map(cardImg).join("");
 }
 
@@ -3174,6 +3454,43 @@ function initDante() {
   wireGo($("dante-cards"));
   $("dante-gallery").innerHTML = ["dforest", "dcharon", "dminos", "dfrancesca", "dblake", "dpurg12", "dpurg27", "drose"].map(fig).join("");
   $("dante-read").onclick = () => readCanto("Inferno 1");
+  // Dante's Circle Sorter (5 quick questions)
+  const DQ = [
+    ["A rival takes credit for your work in front of everyone. Your first impulse?", [["Let it go—history will judge", 0], ["Snap back publicly on the spot", 4], ["Plot a quiet, devastating counter-move", 7], ["Smile now, sabotage their next big moment", 8]]],
+    ["You find an unlocked ledger of secrets from a powerful institution.", [["Read it and publish the truth", 5], ["Read it for the gossip, tell your closest friends", 1], ["Quietly use it to get rich", 3], ["Sell it to the highest bidder", 7]]],
+    ["Friday night with no obligations. Where are you?", [["Reading philosophy until 2 a.m.", 0], ["Feasting, drinking, ordering dessert twice", 2], ["Texting someone you definitely shouldn't", 1], ["Arguing with strangers online", 4]]],
+    ["Which flaw do you forgive most easily in yourself?", [["Doubting accepted dogma", 5], ["A hot temper", 4], ["A little white lie to smooth things over", 7], ["Overindulgence when life is good", 2]]],
+    ["What is the worst sin on Dante's scale?", [["Stubbornly refusing to believe", 5], ["Cruelty and brute force", 6], ["Clever deception for profit", 7], ["Betraying someone who trusted you", 8]]],
+  ];
+  const DC = [
+    ["Circle 1: Limbo", "Virtuous sceptics and philosophers—Homer, Aristotle, Socrates, Saladin. No fire, no torture; just an eternal seminar in a dimly lit castle."],
+    ["Circle 2: Lust", "Swept forever on a restless whirlwind, like Paolo and Francesca. Dante actually faints out of pity here."],
+    ["Circle 3: Gluttony", "Cold slush and rain under Cerberus—Dante's warning against letting appetite run the show."],
+    ["Circle 4: Greed", "Pushing giant boulders into each other for eternity, arguing over what you hoarded or squandered."],
+    ["Circle 5: Wrath", "Fighting on the surface of the River Styx—or sulking beneath its mud."],
+    ["Circle 6: Heresy", "Burning tombs for independent thinkers like Epicurus and Emperor Frederick II. Good company, terrible AC."],
+    ["Circle 7: Violence", "Guarded by the Minotaur and Centaurs—reserved for tyrants and those who chose force over reason."],
+    ["Circle 8: Fraud (Malebolge)", "Ten stone ditches for flatterers, fortune-tellers, corrupt politicians and silver-tongued schemers."],
+    ["Circle 9: Treachery (Cocytus)", "Not fire, but solid ice—frozen at the bottom of the universe alongside Judas and Brutus."],
+  ];
+  let dsStep = 0, dsScores = new Array(9).fill(0);
+  const renderSorter = () => {
+    const el = $("dante-sorter");
+    if (dsStep >= DQ.length) {
+      const best = dsScores.reduce((bi, v, i, a) => (v > a[bi] ? i : bi), 0);
+      const [title, desc] = DC[best];
+      const share = `Dante's Circle Sorter put me in ${title}!\nhttps://forbidden.noblerworks.com/#dante`;
+      el.innerHTML = `<div class="win" style="display:grid;gap:8px"><span class="status">Virgil's verdict</span><div style="font-family:var(--display);font-size:26px;color:var(--rubric)">${title}</div><p style="margin:0;max-width:65ch">${desc}</p><div class="controls" style="margin:4px 0 0"><button type="button" id="ds-copy">Copy result</button><button type="button" class="ghost" id="ds-reset">Try again</button><button type="button" class="ghost" id="ds-jump">Inspect on the map above</button></div></div>`;
+      $("ds-copy").onclick = () => navigator.clipboard.writeText(share).then(() => toast("Result copied"), () => toast("Copy failed"));
+      $("ds-reset").onclick = () => { dsStep = 0; dsScores.fill(0); renderSorter(); };
+      $("ds-jump").onclick = () => { danteShow(best); $("dante-map").scrollIntoView({ behavior: "smooth" }); };
+      return;
+    }
+    const [q, opts] = DQ[dsStep];
+    el.innerHTML = `<div class="sorter-q"><span class="status">Question ${dsStep + 1} of ${DQ.length}</span><h4 style="margin:0;font-family:var(--scripture);font-size:18px">${q}</h4><div class="sorter-opts">${opts.map(([lbl, c], j) => `<button type="button" data-c="${c}">${lbl}</button>`).join("")}</div></div>`;
+    el.querySelectorAll("button[data-c]").forEach((b) => { b.onclick = () => { dsScores[+b.dataset.c]++; dsStep++; renderSorter(); }; });
+  };
+  renderSorter();
 }
 const NORTH_CARDS = [
   { c: "Stonehenge", v: ["Real", "true"], img: "stonehenge", b: "Built in stages from about 3000 to 1500 BC. Its smaller bluestones were dragged some 225 km from the Preseli Hills in Wales, and in 2024 the six-tonne Altar Stone was traced to north-east Scotland, over 700 km away, though a 2026 study finds that very unlikely and its source is unknown again. The monument is aligned on the midsummer sunrise and the midwinter sunset." },
@@ -3857,7 +4174,7 @@ function initNumbers() {
       <ul><li><strong>Psalm 119:</strong> ${ps} verses = 22 letters × ${ps / 22} verses each.</li><li><strong>Lamentations 1–5:</strong> ${lam.join(", ")} verses. Chapter 3 gives each letter three verses. Chapter 5 has 22 verses but is not an acrostic.</li><li><strong>Proverbs 31:10–31</strong>, the “virtuous woman”: ${prov} verses, one per letter.</li></ul>
       <div class="heb" style="font-size:18px;line-height:1.6">${[...HEB].join(" ")}</div>
       <label class="f">Read Psalm 119 by letter <select id="ps119-sel">${PS119.map((n, k) => `<option value="${k}">${HEB[k]} ${n}</option>`).join("")}</select></label><div id="ps119-out"></div>
-      <p>Psalm 145 is an acrostic too, but has only ${D.books[bookIdx("Ps")][2][144]} verses: the line for the letter nun is missing from the Hebrew text the KJV used. See the Dead Sea Scrolls in the Mysteries tab.</p></div>
+      <p>Psalm 145 is an acrostic too, but has only ${D.books[bookIdx("Ps")][2][144]} verses: the line for the letter nun is missing from the Hebrew text the KJV used. See the Dead Sea Scrolls in <a class="ref" href="#canon">Beyond the Canon</a>.</p></div>
     <div class="card">${pill(["Real cipher", "true"])}<h4>666, or 616?</h4><p>Revelation asks the reader to “count the number of the beast… the number of a man”. Hebrew letters double as numbers, and the emperor's name <em>Nero Caesar</em> spelled נרון קסר adds up to ${hebSum("נרון קסר")}. Spelled the Latin way, without the final n, נרו קסר gives ${hebSum("נרו קסר")}, and 616 is what the oldest surviving fragment of Revelation 13, Papyrus 115 from Oxyrhynchus (3rd century), reads. Around AD 180 Irenaeus already knew copies with 616 and rejected them. The spelling נרון קסר appears on a Hebrew document from Wadi Murabba'at dated to Nero's reign.</p>
       <div class="heb">${[..."נרון קסר"].filter((c) => c !== " ").map((c) => `${c} ${hebVal(c)}`).join(" + ")} = ${hebSum("נרון קסר")}</div>${quote("Rev", 13, 18)}</div>`;
   const s119 = D.chapStart[bookIdx("Ps")][118];
@@ -3865,6 +4182,345 @@ function initNumbers() {
   $("ps119-sel").onchange = show119; show119();
   const upd = () => { $("atb-out").textContent = "→ " + atbash($("atb-in").value); };
   $("atb-in").oninput = upd; upd();
+}
+
+// ---------- india & china ----------
+const EAST_CHRONO = [[-2600, -1900, "Indus Valley"], [-1600, -1046, "Shang China"], [-1500, -500, "Vedic India", true], [-221, -206, "Qin"], [-202, 220, "Han China", true], [320, 550, "Gupta India"], [618, 907, "Tang China", true]];
+const EAST_MARKS = [[-2500, "Mohenjo-daro"], [-1200, "Oracle bones"], [-500, "Buddha & Confucius"], [-210, "Qin Tomb"], [400, "Iron Pillar of Delhi"], [781, "Nestorian Stele"], [1701, "I Ching → Leibniz"]];
+const EAST_CARDS = [
+  { c: "The Indus Valley script is still undeciphered", v: ["Real", "true"], img: "buddha", b: "Over 4,000 inscribed steatite seals and tablets survive from Harappa and Mohenjo-daro (c. 2600–1900 BC). Because the inscriptions average only five signs and no bilingual 'Rosetta Stone' has been found, scholars still debate whether it encodes a Dravidian language, an Indo-European tongue, or even non-linguistic symbols.", also: [["banned", "Undeciphered scripts"], ["phoenicia", "The first alphabet"]] },
+  { c: "Mohenjo-daro was destroyed by an ancient nuclear war", v: ["Myth", "myth"], b: "Popularised by David Davenport in 1979, the claim cites scattered skeletons and 'vitrified' pottery as evidence of an atomic blast. Archaeologists found no crater, no abnormal radiation, and skeletons from different centuries—most likely normal burials or flood victims. The city declined gradually as rivers shifted and trade slowed.", also: [["aliens", "Ancient Aliens"]] },
+  { c: "Vimanas were real ancient Indian aircraft", v: ["Myth", "myth"], b: "In the Sanskrit epics (<em>Ramayana</em>, <em>Mahabharata</em>), <em>vimānas</em> are mythical flying palaces of the gods, like Apollo's chariot. The technical manual often cited as proof—the <em>Vaimānika Śāstra</em>—was actually dictated in 1918–1923 by Subbaraya Shastry through 'psychic channeling'; Indian Institute of Science engineers tested its designs in 1974 and concluded none could fly.", also: [["aliens", "Ancient Aliens"], ["library", "Bhagavad Gita in Library"]] },
+  { c: "Ashoka's 'Nine Unknown Men' secret society", v: ["Fiction", "myth"], b: "A staple of secret-society lore claims Emperor Ashoka founded a council of nine guardians in 273 BC to hide nine books of dangerous science (propaganda, microbiology, gravity, alchemy). In reality, the story was invented by novelist Talbot Mundy in his 1923 pulp adventure <em>The Nine Unknown</em>, later recycled as fact in <em>The Morning of the Magicians</em> (1960).", also: [["traditions", "Secret Traditions"], ["conspiracies", "Conspiracies"]] },
+  { c: "The Iron Pillar of Delhi never rusts", v: ["Real metallurgy, not aliens", "true"], b: "Standing 7.2 metres tall and forged in the 4th–5th century AD under Chandragupta II, the wrought-iron pillar has resisted severe rust for 1,600 years. Metallurgical analysis shows high phosphorus content and a lack of sulfur/manganese formed a protective crystalline iron-hydrogen-phosphate film—brilliant ancient Indian ironworking, no alien alloy needed.", also: [["lost", "Real lost technology"]] },
+  { c: "Qin Shi Huang's tomb really has rivers of mercury", v: ["Strong evidence", "true"], img: "confucius", b: "Writing a century after China's first emperor died in 210 BC, historian Sima Qian claimed his tomb contained mechanical rivers of mercury mapping the Yangtze and Yellow Rivers. Starting in 1981, geochemical surveys of the unopened burial mound near Xi'an detected soil mercury levels many times higher than the surrounding countryside—concentrated in patterns resembling a map.", also: [["americas", "Teotihuacan's mercury"]] },
+  { c: "China is hiding secret ancient pyramids", v: ["Real mounds, not hidden", "part"], b: "Dozens of flat-topped earthen pyramids stand on the Guanzhong Plain around Xi'an, first photographed by US pilots in 1945. They are neither secret nor mysterious: they are well-documented imperial mausoleums of Han and Tang emperors (including the Maoling mound of Emperor Wu), built of rammed earth and planted with trees to prevent erosion.", also: [["lost", "Claimed vs. dated ages"], ["egypt", "Under Giza"]] },
+  { c: "The I Ching helped inspire Leibniz's binary code", v: ["Real", "true"], b: "Gottfried Wilhelm Leibniz developed binary arithmetic independently in the 1670s, but in 1701 the Jesuit missionary Joachim Bouvet sent him a diagram of the 64 hexagrams of the <em>I Ching</em> (broken and solid lines). Leibniz was stunned to see the hexagrams mapped cleanly onto 0 to 63 in binary and published a 1703 paper crediting ancient China.", also: [["philosophy", "Philosophy"], ["numbers", "Numbers & ciphers"]] },
+  { c: "The Yonaguni underwater monument is a lost city", v: ["Disputed; geologists favor natural", "part"], b: "Discovered by divers off Okinawa in 1986, the submerged stepped sandstone terraces look strikingly architectural. Marine geologist Masaaki Kimura argues it was carved by humans before sea levels rose; most geologists (including Robert Schoch) point out that local sandstone naturally fractures along clean 90-degree bedding planes, just like formations on the island above.", also: [["lost", "Lost civilizations"]] },
+  { c: "The Terracotta Army's weapons were chrome-plated", v: ["Myth (accidental lacquer)", "myth"], b: "For decades, remarkably preserved bronze swords and crossbow triggers from Qin Shi Huang's 210 BC army were hailed as proof of 'lost' chromium anti-rust plating—2,000 years before modern chemistry. A 2019 study in <em>Scientific Reports</em> showed the chromium came from decorative tree-sap lacquer applied to wooden shafts, and the real preservative was Xi'an's moderately alkaline, fine-grained soil.", also: [["lost", "Lost technology"]] },
+  { c: "The Nestorian Stele proves Christianity reached Tang China in AD 635", v: ["Real", "true"], b: "Unearthed near Xi'an in 1625 and erected in AD 781, the nine-foot limestone tablet records in Chinese and Syriac how the Persian Church of the East monk Alopen arrived at the Tang imperial court in 635, translated scriptures, and won Emperor Taizong's tolerance—centuries before Marco Polo.", also: [["religions", "World religions"], ["history", "Church history"]] },
+  { c: "Qin burned all the books and buried 460 scholars alive", v: ["Book burning real; burials debated", "part"], b: "In 213 BC, Chancellor Li Si ordered private copies of Confucian classics and rival histories burned (sparing medicine, agriculture, divination, and the imperial archive). The mass burial of 460 scholars in 212 BC is reported only a century later by Han historians hostile to Qin, and modern scholars note the word used can mean 'killed' or 'interred'—likely targeting alchemists who failed to make an immortality elixir.", also: [["banned", "Burned libraries"]] },
+];
+function initEast() {
+  $("east-chrono").innerHTML = chronoStrip(-2600, 1800, EAST_CHRONO, EAST_MARKS, "Ancient India and China from the Indus Valley to Leibniz");
+  $("east-cards").innerHTML = EAST_CARDS.map(cardImg).join("");
+  wireGo($("east-cards"));
+}
+
+// ---------- africa & the pacific ----------
+const AFRICA_CARDS = [
+  { c: "Ethiopia's Church of St. Mary of Zion holds the Ark of the Covenant", v: ["Real tradition; unverified", "part"], img: "ark", b: "The Ethiopian Orthodox Church teaches that Menelik I—son of Solomon and the Queen of Sheba—brought the biblical Ark to Aksum, where a single guardian monk watches over it inside a chapel nobody else may enter. Historians trace the story to the 14th-century <em>Kebra Nagast</em>, and scholars suspect the chapel holds a sacred <em>tabot</em> replica.", also: [["history", "The Arks"], ["egypt", "Ancient Egypt"]] },
+  { c: "Sudan has more pyramids than Egypt", v: ["Real", "true"], b: "Between c. 700 BC and AD 350, the Nubian Kingdom of Kush built roughly 200 to 255 steep-sided royal pyramids at Nuri, El-Kurru and Meroë—far more than Egypt's ~118. Built of sandstone and granite, they are smaller and steeper than Giza's, and many were tragically dynamited by Italian treasure hunter Giuseppe Ferlini in 1834.", also: [["egypt", "Ancient Egypt"], ["lost", "Claimed vs. dated ages"]] },
+  { c: "Great Zimbabwe was built by King Solomon or the Phoenicians", v: ["Myth (colonial fiction)", "myth"], b: "When European explorers saw the towering mortarless granite walls of Great Zimbabwe in the 1870s, colonial officials—refusing to credit African builders—attributed them to the Queen of Sheba or Phoenicians. Archaeologist Gertrude Caton-Thompson's 1929 excavations and modern radiocarbon dates prove conclusively it was built by the ancestors of the Shona people between the 11th and 15th centuries AD.", also: [["phoenicia", "Phoenicians"]] },
+  { c: "Timbuktu's 'lost' libraries held hundreds of thousands of manuscripts", v: ["Real", "true"], b: "From the 14th to 17th centuries, Timbuktu in Mali was a major centre of Islamic scholarship—astronomy, law, medicine, poetry and theology—preserved in private family libraries. When militants occupied the city in 2012, librarians and citizens smuggled over 350,000 manuscripts out to Bamako in metal footlockers and riverboats.", also: [["banned", "Burned & saved libraries"]] },
+  { c: "Easter Island (Rapa Nui) collapsed from reckless 'ecocide'", v: ["Challenged by recent research", "part"], b: "The famous cautionary tale claims Rapa Nui's builders felled every palm tree to roll their giant moai statues, triggering famine and war before Europeans arrived. Recent archaeology points instead to introduced Polynesian rats eating palm seeds, resilient stone-mulch farming, and catastrophic population loss caused by 19th-century Peruvian slave raids and smallpox.", also: [["lost", "Lost civilizations"]] },
+  { c: "Rongorongo is an undeciphered script from Easter Island", v: ["Real", "true"], b: "About two dozen wooden tablets from Rapa Nui carry neat rows of birds, fish and geometric glyphs written in reverse boustrophedon (flipping the tablet at each line). Nobody has decisively read it; a 2024 radiocarbon date on one tablet pointed to AD 1493–1509, suggesting the script may predate European contact—making it a rare independent invention of writing.", also: [["banned", "Undeciphered scripts"], ["east", "Indus Valley script"]] },
+  { c: "Nan Madol is the ruin of the lost continent of Mu", v: ["Real city; Mu is myth", "part"], b: "Off the island of Pohnpei in Micronesia, nearly 100 artificial islets built from stacked hexagonal basalt logs form a canal city of palaces and tombs. Radiocarbon dating places its construction under the Saudeleur Dynasty from c. AD 1200 to 1600—an extraordinary Pacific engineering feat, not a remnant of a sunken continent.", also: [["lost", "Lost civilizations"]] },
+  { c: "Gunung Padang in Java is a 25,000-year-old pyramid", v: ["Retracted (2024)", "myth"], b: "Gunung Padang is a real megalithic stepped sanctuary built atop an extinct volcano. In October 2023 a paper in <em>Archaeological Prospection</em> claimed core samples showed human construction 25,000–27,000 years ago, sparking global headlines. In March 2024 the journal formally retracted the paper because the dated soil samples contained no artifacts or proof of human activity.", also: [["lost", "Claimed vs. dated ages"]] },
+  { c: "Derinkuyu is an ancient underground city for 20,000 people", v: ["Real", "true"], b: "Carved into soft volcanic tuff in Cappadocia, Turkey, Derinkuyu descends 85 metres across multiple levels—with ventilation shafts, wells, stables, wineries, chapels, and massive rolling stone doors to seal off invaders. Begun probably by Phrygians (8th–7th c. BC) and expanded by Byzantine Christians fleeing raids, it is 100% human.", also: [["aliens", "Ancient Aliens"]] },
+  { c: "Malta's temples are older than Giza and Stonehenge", v: ["Real", "true"], b: "The freestanding megalithic temples of Ġgantija, Ħaġar Qim and Mnajdra—and the subterranean Ħal Saflieni Hypogeum—were built on Malta between c. 3600 and 2500 BC. That makes them roughly a thousand years older than the Great Pyramid of Giza and the main stone circle of Stonehenge.", also: [["north", "Newgrange & Stonehenge"], ["lost", "Claimed vs. dated ages"]] },
+  { c: "The lost continents of Lemuria and Mu", v: ["Myth", "myth"], b: "Lemuria began in 1864 as zoologist Philip Sclater's serious hypothesis for why lemur fossils appear in both Madagascar and India—obsolete once plate tectonics explained continental drift. Mu was invented by 19th-century antiquarian Augustus Le Plongeon from a garbled misreading of Maya glyphs, then turned into a Pacific Atlantis by James Churchward in 1926.", also: [["lost", "Atlantis"], ["maya", "Maya script"]] },
+];
+function initAfrica() {
+  $("africa-cards").innerHTML = AFRICA_CARDS.map(cardImg).join("");
+  wireGo($("africa-cards"));
+}
+
+// ---------- banned books & undeciphered artifacts ----------
+const BANNED_CARDS = [
+  { c: "The Voynich Manuscript", v: ["Real 15th-c. codex; unread", "part"], img: "voynich", b: "A 240-page vellum book bought by dealer Wilfrid Voynich in 1912, filled with an unknown script, unidentifiable plants, astrological wheels and bathing nymphs. Radiocarbon dating puts the parchment at 1404–1438; despite dozens of claimed 'solutions' (Hebrew, Turkish, proto-Romance, hoax), no reading has convinced cryptographers or linguists.", also: [["play/artifact", "Artifact or Hoax game"], ["east", "Indus Valley script"]] },
+  { c: "The Library of Alexandria burned in one catastrophic fire", v: ["Myth (slow decline)", "myth"], img: "alexandria", b: "The Great Library did not vanish in a single tragic night that 'set humanity back a thousand years'. Julius Caesar accidentally burned waterfront ships and dockside warehouses in 48 BC, but the library survived for centuries, declining through budget cuts, Aurelian's civil war (AD 270s), and the destruction of the Serapeum daughter library under Bishop Theophilus in 391.", also: [["east", "Qin book burning"], ["africa", "Timbuktu manuscripts"]] },
+  { c: "The Index Librorum Prohibitorum (List of Banned Books)", v: ["Real (1559–1966)", "true"], b: "Published by the Catholic Church from 1559 until Pope Paul VI abolished it in 1966, the Index barred Catholics from reading thousands of works without permission—including Copernicus, Galileo, Kepler, Descartes, Spinoza, Locke, Hume, Kant, Victor Hugo and Sartre. Ironically, printers in Protestant countries used the Index as a bestseller catalogue.", also: [["history", "Papal history"], ["philosophy", "Philosophy"]] },
+  { c: "Diego de Landa burned almost all Maya books", v: ["Real (only 4 survive)", "true"], img: "dresden", b: "In July 1562 at Maní in Yucatán, Franciscan friar Diego de Landa burned dozens of Maya bark-paper codices as 'superstitions and lies of the devil'. Only four pre-Columbian Maya books survive today (the Dresden, Madrid, Paris and Grolier/Maya of Mexico codices). Ironically, Landa's own notes later gave scholars the key to deciphering Maya glyphs.", also: [["maya", "The Maya"]] },
+  { c: "The Codex Gigas ('Devil's Bible')", v: ["Real manuscript; legend myth", "part"], b: "Measuring 92 cm tall and weighing 75 kg, this early 13th-century Bohemian Bible is the largest surviving medieval manuscript—famous for a full-page portrait of the Devil. Legend says a condemned monk wrote it in a single night with Lucifer's help; forensic handwriting analysis shows one tireless scribe wrote it over an estimated 20 to 30 years.", also: [["dante", "Dante's Afterlife"], ["history", "Medieval legends"]] },
+  { c: "The Piri Reis Map of 1513 shows ice-free Antarctica", v: ["Real map; Antarctica is myth", "myth"], img: "piri", b: "Ottoman admiral Piri Reis drew a genuine world map in 1513 using ~20 source charts, including a captured map by Columbus. Fringe writers claim its lower landmass depicts Antarctica before it froze; cartographers show the coastline is actually South America (from Brazil to Patagonia) bent eastward to fit the parchment, with place-names and fauna matching Brazil.", also: [["lost", "Lost civilizations"], ["play/artifact", "Artifact or Hoax"]] },
+  { c: "Linear A and the Phaistos Disc remain unread", v: ["Real", "true"], b: "Bronze Age Crete left two scripts: Linear B was cracked in 1952 by architect Michael Ventris as an early form of Greek, but the older Minoan Linear A (c. 1800–1450 BC) remains undeciphered. So does the stamped clay Phaistos Disc (c. 1700 BC), whose 45 unique signs appear on no other known object.", also: [["phoenicia", "The alphabet"], ["east", "Indus Valley script"]] },
+  { c: "The Antikythera Mechanism was an ancient analog computer", v: ["Real", "true"], b: "Pulled from a Roman-era shipwreck off the Greek island of Antikythera in 1901, this corroded lump of bronze (c. 2nd–1st century BC) contained over 30 precision interlocking gears that predicted eclipses, lunar phases, planetary motions and the Olympic Games cycle—a triumph of Hellenistic engineering, not alien tech.", also: [["lost", "Real lost technology"]] },
+  { c: "The Baghdad Battery was an ancient electric cell", v: ["Disputed; likely a scroll jar", "part"], b: "Found near Baghdad in 1936 and dated to the Parthian or Sasanian era, the 14 cm clay jar holds a rolled copper sheet around an iron rod, sealed with bitumen. Filled with vinegar it can generate ~0.5–1 volt—leading to theories of ancient electroplating. Yet no wires, conductors or electroplated Parthian artifacts have ever been found; most archaeologists suspect it stored magical scrolls.", also: [["mesopotamia", "Mesopotamia"], ["lost", "Lost technology"]] },
+  { c: "The Key of Solomon was written by King Solomon", v: ["Myth (Renaissance grimoire)", "myth"], b: "The <em>Clavicula Salomonis</em>, the most famous Western grimoire of spirit-summoning circles and planetary talismans, claims to be King Solomon's secret manual passed to his son Rehoboam. The earliest surviving manuscripts date to the 14th–15th century Renaissance, drawing on medieval Jewish, Arabic and Byzantine magic.", also: [["traditions", "Secret Traditions"], ["kabbalah", "Kabbalah"]] },
+  { c: "John Dee's 'Enochian' language of the angels", v: ["Real 1580s diaries", "true"], b: "Queen Elizabeth I's mathematician and astronomer John Dee spent years in the 1580s recording 'angelic' messages dictated through his scryer Edward Kelley, producing an entire alphabet and vocabulary called Enochian. Linguists note its grammar closely mirrors English, suggesting unconscious (or deliberate) invention by Kelley.", also: [["traditions", "Secret Traditions"], ["canon", "1 Enoch"]] },
+  { c: "Tarot cards preserve ancient Egyptian secrets", v: ["Myth (15th-c. Italian game)", "myth"], b: "Tarot decks first appear in northern Italy in the 1430s–40s as <em>tarocchi</em>, a trick-taking card game played by nobles (and still played across Europe today). The claim that Tarot encodes the lost Egyptian Book of Thoth—and maps onto Kabbalah's 22 paths—was invented in 1781 by French pastor Antoine Court de Gébelin.", also: [["egypt", "Ancient Egypt"], ["kabbalah", "Kabbalah"]] },
+  { c: "Nine million 'witches' were burned in Europe", v: ["Myth (40,000–60,000 executed)", "myth"], b: "Heinrich Kramer's 1486 manual <em>Malleus Maleficarum</em> helped fuel early modern witch trials (mostly 1560–1660, peaking in German states—not the Dark Ages). Modern historians estimate 40,000 to 60,000 executions total (mostly women, mostly hanged or strangled before burning). The 'nine million' figure traces to a 1784 miscalculation by Gottfried Christian Voigt.", also: [["history", "Church history"]] },
+  { c: "Giordano Bruno was burned solely for teaching heliocentrism", v: ["Partly true (mostly theology)", "part"], b: "Burned at the stake in Rome in 1600, Dominican friar Giordano Bruno did champion Copernicus and an infinite universe of inhabited worlds—which makes him a symbol of free thought. However, the Roman Inquisition's surviving summary shows he was condemned primarily for theological heresies: denying the Trinity, Christ's divinity, transubstantiation, and promoting Hermetic pantheism.", also: [["traditions", "Hermetica"], ["philosophy", "Philosophy"]] },
+];
+function initBanned() {
+  $("banned-cards").innerHTML = BANNED_CARDS.map(cardImg).join("");
+  wireGo($("banned-cards"));
+}
+
+// ---------- play & arcade ----------
+const ARTIFACTS = [
+  ["cardiff", "The Cardiff Giant (1869)", "myth", "Hoax", "A 10-foot gypsum statue buried by George Hull in 1868 and 'discovered' on a New York farm in 1869. Even after Hull confessed, P. T. Barnum made a copy of the hoax.", "lost"],
+  ["kensington", "The Kensington Runestone (1898)", "myth", "Modern forgery", "Found in Minnesota with runes claiming Vikings reached the Midwest in 1362. Linguists and geologists agree it is a 19th-century carving.", "americas"],
+  ["nebra", "The Nebra Sky Disc (c. 1600 BC)", "true", "Genuine Bronze Age artifact", "A bronze disc inlaid with gold sun, moon and Pleiades found in Germany—the oldest known concrete depiction of the cosmos.", "timeline"],
+  ["voynich", "The Voynich Manuscript (c. 1404–1438)", "part", "Real codex, undeciphered", "Radiocarbon-dated to the early 1400s, written in an unknown script with unidentifiable plants. Real medieval vellum, still unread.", "banned"],
+  ["piri", "The Piri Reis Map (1513)", "true", "Real map (Antarctica claim is myth)", "A genuine Ottoman admiral's map compiled from 20 charts including Columbus's lost map—but its southern coast is South America bent east, not ice-free Antarctica.", "banned"],
+  ["shroud", "The Shroud of Turin", "part", "Disputed relic", "Radiocarbon labs in 1988 dated a corner sample to AD 1260–1390, though critics argue the sample came from a medieval repair patch.", "history"],
+  ["lycurgus", "The Lycurgus Cup (4th c. AD)", "true", "Real Roman nanotechnology", "A genuine Roman glass cage cup containing gold and silver nanoparticles that turns from jade green to ruby red when lit from behind.", "lost"],
+  ["floodtablet", "Gilgamesh Flood Tablet XI", "true", "Genuine Assyrian tablet", "From Ashurbanipal's library at Nineveh (7th c. BC, copying a far older story). Deciphered by George Smith in 1872.", "mesopotamia"],
+  ["merneptah", "The Merneptah Stele (c. 1208 BC)", "true", "Genuine Egyptian stele", "Pharaoh Merneptah's victory slab in Thebes—the earliest surviving mention of 'Israel' outside the Bible.", "egypt"],
+  ["dresden", "The Dresden Codex (c. 11th–12th c.)", "true", "Genuine Maya book", "One of only four pre-Columbian Maya books to survive the Spanish conquest, filled with Venus tables and eclipse predictions.", "maya"],
+  ["qumran", "The Dead Sea Scrolls", "true", "Genuine ancient library", "Nearly 1,000 manuscripts found in caves near Qumran from 1947, pushing Hebrew Bible texts back a thousand years.", "canon"],
+  ["baalbek", "The Trilithon of Baalbek", "true", "Real Roman engineering", "Three ~800-tonne limestone blocks in Lebanon's Temple of Jupiter—astonishing human Roman masonry, not ancient aliens.", "aliens"],
+  ["newgrange", "Newgrange Passage Tomb (c. 3200 BC)", "true", "Real Neolithic monument", "Older than Stonehenge and the Great Pyramid, engineered so the winter solstice sunrise lights its inner chamber.", "north"],
+  ["whitesands", "White Sands Footprints (c. 21,000 BC)", "part", "Strong evidence, still debated", "Human tracks in New Mexico dated by seeds, pollen and quartz to ~21,000–23,000 years ago; some archaeologists await stone tools.", "americas"],
+  ["guidestones", "The Georgia Guidestones (1980)", "true", "Real modern monument", "Commissioned anonymously in 1980 by a pseudonym ('R. C. Christian') with ten rules in eight languages; bombed and demolished in 2022.", "conspiracies"],
+  ["taylorprism", "Sennacherib's Prism (691 BC)", "true", "Genuine Assyrian record", "Clay prism bragging that Sennacherib shut King Hezekiah in Jerusalem 'like a bird in a cage'—matching 2 Kings 18.", "mesopotamia"],
+];
+let playTab = "daily";
+function openPlayTab(tab) {
+  const valid = ["daily", "rom", "older", "text", "artifact"];
+  playTab = valid.includes(tab) ? tab : "daily";
+  $("arcade-tabs").querySelectorAll("button[data-game]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.game === playTab)));
+  if (playTab === "daily") renderDaily5();
+  else if (playTab === "rom") renderRomPro();
+  else if (playTab === "older") renderOlderGame();
+  else if (playTab === "text") renderTextGame();
+  else if (playTab === "artifact") renderArtifactGame();
+}
+function initPlay() {
+  PASS.render();
+  $("arcade-tabs").onclick = (ev) => { const b = ev.target.closest("button[data-game]"); if (b) openPlayTab(b.dataset.game); };
+  openPlayTab(playTab);
+}
+function fmtYear(y) { return y < 0 ? `${fmt(-y)} BC` : `AD ${y}`; }
+async function renderDaily5(seedOverride) {
+  warmViews();
+  const stage = $("play-stage");
+  stage.innerHTML = `<p class="status">Building today's five-question challenge…</p>`;
+  const key = seedOverride ? `Practice #${seedOverride % 9999}` : todayKey();
+  const rnd = mulberry(hashStr("fk-daily5-" + (seedOverride || todayKey())));
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const shuf = (a) => { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+  const judged = SEARCHABLE.flatMap((v) => cardsIn($("v-" + v)).filter(verdictOf).map((c) => [v, c]));
+  const clear = judged.filter(([, c]) => verdictOf(c) !== "part");
+  const Q = [];
+  // Q1: Real or Myth from all 480+ claims
+  const [v1, c1] = pick(clear);
+  const v1t = verdictOf(c1);
+  Q.push({
+    tag: `Real or Myth · ${VIEW_INFO[v1][0]}`,
+    q: esc(c1.querySelector(":scope > h4").textContent),
+    opts: [["Real history", v1t === "true"], ["Myth / False", v1t === "myth"]],
+    why: `${c1.querySelector(":scope > .pill").textContent}. ${strip(c1.querySelector(":scope > p").innerHTML).slice(0, 220)}… <a class="ref" href="#${v1}/${c1.id}">Read card</a>`,
+  });
+  // Q2: Older or Younger from Timeline STEPS
+  const dated = STEPS.filter((s) => typeof s.y === "number");
+  let sA, sB, tries = 0;
+  do { sA = pick(dated); sB = pick(dated); tries++; } while ((Math.abs(sA.y - sB.y) < 150 || sA.t === sB.t) && tries < 80);
+  Q.push({
+    tag: "Older or Younger · Timeline",
+    q: `Which came earlier in history?`,
+    opts: shuf([[sA.t, sA.y < sB.y], [sB.t, sB.y < sA.y]]),
+    why: `<b>${esc(sA.t)}</b> (${sA.d}) vs. <b>${esc(sB.t)}</b> (${sB.d}).`,
+  });
+  // Q3: Artifact or Hoax
+  const art = pick(ARTIFACTS);
+  Q.push({
+    tag: "Artifact or Hoax",
+    q: `${esc(art[1])} — what is the verdict?`,
+    img: art[0],
+    opts: [["Genuine ancient artifact", art[2] === "true"], ["Disputed / Unsolved", art[2] === "part"], ["Hoax / Modern forgery", art[2] === "myth"]],
+    why: `<b>${art[3]}.</b> ${art[4]} <a class="ref" href="#${art[5]}">Explore section</a>`,
+  });
+  // Q4: Guess the Sacred Text (from library.json)
+  try {
+    const lib = await loadLib();
+    const booksWithP = lib.texts.filter((t) => lib.passages[t.id] && lib.passages[t.id].length);
+    const chosen = pick(booksWithP);
+    const pList = lib.passages[chosen.id].filter(([, txt]) => txt && txt.length >= 60 && txt.length <= 360);
+    const passage = pick(pList.length ? pList : lib.passages[chosen.id]);
+    const others = shuf(booksWithP.filter((t) => t.id !== chosen.id)).slice(0, 3);
+    Q.push({
+      tag: "Guess the Sacred Text · Library",
+      q: `Which ancient text is this passage from?<br><span class="snip">“${esc(passage[1].slice(0, 260))}${passage[1].length > 260 ? "…" : ""}”</span>`,
+      opts: shuf([[chosen.name, true], ...others.map((o) => [o.name, false])]),
+      why: `From <b>${chosen.name}</b> (${chosen.trad}, ${chosen.written}) — ${esc(passage[0])}.`,
+    });
+  } catch {
+    const [v4, c4] = pick(clear);
+    Q.push({ tag: `Bonus Claim · ${VIEW_INFO[v4][0]}`, q: esc(c4.querySelector(":scope > h4").textContent), opts: [["Real", verdictOf(c4) === "true"], ["Myth", verdictOf(c4) === "myth"]], why: c4.querySelector(":scope > .pill").textContent });
+  }
+  // Q5: Second Real or Myth from a different section
+  const [v5, c5] = pick(clear.filter(([v]) => v !== v1));
+  const v5t = verdictOf(c5);
+  Q.push({
+    tag: `Real or Myth · ${VIEW_INFO[v5][0]}`,
+    q: esc(c5.querySelector(":scope > h4").textContent),
+    opts: [["Real history", v5t === "true"], ["Myth / False", v5t === "myth"]],
+    why: `${c5.querySelector(":scope > .pill").textContent}. ${strip(c5.querySelector(":scope > p").innerHTML).slice(0, 220)}… <a class="ref" href="#${v5}/${c5.id}">Read card</a>`,
+  });
+
+  const got = [];
+  stage.innerHTML = `<div class="controls"><span class="status"><b>${seedOverride ? "Practice round" : `Daily 5 · ${todayKey()}`}</b> — same 5 questions for everyone today</span><button type="button" class="ghost" id="d5-new">New practice round</button></div>
+    <div class="cards">${Q.map((q, k) => `<div class="card" id="d5-${k}"><span class="status">Question ${k + 1} of ${Q.length} · ${q.tag}</span>${q.img ? `<img class="art-pic" src="img/${q.img}.jpg" alt="${esc(IMG[q.img] ? IMG[q.img][0] : "")}">` : ""}<h4>${q.q}</h4><div class="controls" style="margin:0">${q.opts.map(([lbl], j) => `<button type="button" class="ghost qopt" data-q="${k}" data-o="${j}">${esc(lbl)}</button>`).join("")}</div><p class="status" id="d5-why-${k}"></p></div>`).join("")}</div><div id="d5-score"></div>`;
+  $("d5-new").onclick = () => renderDaily5(Math.floor(Math.random() * 1e9));
+  stage.querySelectorAll("button.qopt").forEach((btn) => {
+    btn.onclick = () => {
+      const k = +btn.dataset.q, q = Q[k], ok = q.opts[+btn.dataset.o][1];
+      if (got[k] !== undefined) return;
+      got[k] = ok;
+      PASS.record(ok);
+      $("d5-" + k).querySelectorAll("button.qopt").forEach((b2) => { b2.disabled = true; if (q.opts[+b2.dataset.o][1]) b2.classList.add("right"); else if (b2 === btn) b2.classList.add("wrong"); });
+      $("d5-why-" + k).innerHTML = `<strong>${ok ? "Right." : "Not quite."}</strong> ${q.why}`;
+      if (got.filter((x) => x !== undefined).length === Q.length) {
+        const sc = got.filter(Boolean).length;
+        if (!seedOverride) PASS.markDaily(todayKey(), sc);
+        const grid = got.map((x) => (x ? "🟩" : "🟥")).join("");
+        const share = `Forbidden Knowledge Daily ${key}: ${sc}/${Q.length} ${grid}\nhttps://forbidden.noblerworks.com/#play/daily`;
+        $("d5-score").innerHTML = `<div class="win"><span style="font-family:var(--display);font-size:24px">${sc} of ${Q.length} ${grid}</span><button type="button" id="d5-copy">Copy result</button><button type="button" class="ghost" id="d5-again">Play practice round</button></div>`;
+        $("d5-copy").onclick = () => navigator.clipboard.writeText(share).then(() => toast("Result copied"), () => toast("Copy failed"));
+        $("d5-again").onclick = () => renderDaily5(Math.floor(Math.random() * 1e9));
+      }
+    };
+  });
+}
+
+// Supercharged Real or Myth (category filter + Expert 3-way mode + 10-card Sprint)
+const ROM = { cat: "all", expert: false, sprint: false, log: [], pool: [], cur: null };
+function renderRomPro() {
+  warmViews();
+  const stage = $("play-stage");
+  const CATS = { all: SEARCHABLE, ancient: NAV.ancient, unexplained: NAV.unexplained, hidden: NAV.hidden, faiths: [...NAV.faiths, ...NAV.bible] };
+  const buildPool = () => {
+    const views = CATS[ROM.cat] || SEARCHABLE;
+    const all = views.flatMap((v) => cardsIn($("v-" + v)).filter(verdictOf).map((c) => [v, c]));
+    const filtered = ROM.expert ? all : all.filter(([, c]) => verdictOf(c) !== "part");
+    ROM.pool = filtered.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  };
+  const draw = () => {
+    if (!ROM.pool.length) buildPool();
+    if (ROM.sprint && ROM.log.length >= 10) {
+      const sc = ROM.log.filter(Boolean).length, grid = ROM.log.map((x) => (x ? "🟩" : "🟥")).join("");
+      const share = `Forbidden Knowledge 10-Card Sprint (${ROM.cat}${ROM.expert ? ", Expert" : ""}): ${sc}/10 ${grid}\nhttps://forbidden.noblerworks.com/#play/rom`;
+      stage.querySelector("#rom-box").innerHTML = `<div class="win"><span style="font-family:var(--display);font-size:24px">Sprint finished: ${sc}/10 ${grid}</span><button type="button" id="rom-copy">Copy result</button><button type="button" class="ghost" id="rom-restart">New 10-card sprint</button></div>`;
+      $("rom-copy").onclick = () => navigator.clipboard.writeText(share).then(() => toast("Sprint result copied"), () => toast("Copy failed"));
+      $("rom-restart").onclick = () => { ROM.log = []; buildPool(); draw(); };
+      return;
+    }
+    const [v, c] = (ROM.cur = ROM.pool.pop());
+    const box = stage.querySelector("#rom-box");
+    const prog = ROM.sprint ? `Card ${ROM.log.length + 1} of 10 · ${ROM.log.map((x) => (x ? "🟩" : "🟥")).join("")}` : `Streak ${PASS.data.streak} · Best ${PASS.data.best}`;
+    box.innerHTML = `<span class="where">From ${VIEW_INFO[v][0]}</span><p class="q">${esc(c.querySelector(":scope > h4").textContent)}</p>
+      <div class="row"><button type="button" data-g="true">Real</button>${ROM.expert ? `<button type="button" class="ghost" data-g="part">Disputed</button>` : ""}<button type="button" class="ghost" data-g="myth">Myth</button><span class="score">${prog}</span></div>
+      <div class="ans" id="rom-ans" aria-live="polite"></div>`;
+    box.onclick = (ev) => {
+      const b = ev.target.closest("button");
+      if (!b) return;
+      if (b.dataset.next) return draw();
+      if (!b.dataset.g || $("rom-ans").innerHTML) return;
+      const ok = verdictOf(c) === b.dataset.g, p = c.querySelector(":scope > p");
+      PASS.record(ok);
+      if (ROM.sprint) ROM.log.push(ok);
+      box.querySelectorAll("button[data-g]").forEach((x) => { x.disabled = true; });
+      $("rom-ans").innerHTML = `<div class="row"><strong>${ok ? "Right." : "Not quite."}</strong>${c.querySelector(":scope > .pill").outerHTML}</div>${p ? `<p>${p.innerHTML}</p>` : ""}<div class="row"><button type="button" data-next="1">${ROM.sprint && ROM.log.length >= 10 ? "See sprint score" : "Next claim"}</button><a class="ref" href="#${v}/${c.id}">Read the card</a></div>`;
+    };
+  };
+  stage.innerHTML = `<div class="controls">
+      <label class="f">Category <select id="rom-cat"><option value="all">All sections</option><option value="ancient">Ancient World</option><option value="unexplained">Unexplained</option><option value="hidden">Esoteric &amp; Banned</option><option value="faiths">Faiths &amp; Bible</option></select></label>
+      <button type="button" class="chip" id="rom-exp" aria-pressed="${ROM.expert}">Expert (include Disputed)</button>
+      <button type="button" class="chip" id="rom-spr" aria-pressed="${ROM.sprint}">10-Card Sprint</button>
+    </div><div class="game" id="rom-box"></div>`;
+  $("rom-cat").value = ROM.cat;
+  $("rom-cat").onchange = () => { ROM.cat = $("rom-cat").value; ROM.log = []; buildPool(); draw(); };
+  $("rom-exp").onclick = () => { ROM.expert = !ROM.expert; $("rom-exp").setAttribute("aria-pressed", String(ROM.expert)); ROM.log = []; buildPool(); draw(); };
+  $("rom-spr").onclick = () => { ROM.sprint = !ROM.sprint; $("rom-spr").setAttribute("aria-pressed", String(ROM.sprint)); ROM.log = []; buildPool(); draw(); };
+  buildPool(); draw();
+}
+
+// Older or Younger?
+function renderOlderGame() {
+  const stage = $("play-stage");
+  const items = STEPS.filter((s) => typeof s.y === "number").map((s) => ({ t: s.t, y: s.y, d: s.d, b: strip(typeof s.b === "string" ? s.b : "").slice(0, 140) }));
+  let score = 0, total = 0;
+  const next = () => {
+    let a, b, tries = 0;
+    do { a = items[Math.floor(Math.random() * items.length)]; b = items[Math.floor(Math.random() * items.length)]; tries++; } while ((Math.abs(a.y - b.y) < 100 || a.t === b.t) && tries < 60);
+    stage.innerHTML = `<div class="game"><span class="where">Older or Younger? · Pick the one that came FIRST</span><p class="q">Which is older?</p>
+      <div class="oy-grid">
+        <button type="button" class="oy-btn" data-p="0"><b>${esc(a.t)}</b><span class="status">${esc(a.b)}…</span><span class="oy-d" id="oy-d0"></span></button>
+        <button type="button" class="oy-btn" data-p="1"><b>${esc(b.t)}</b><span class="status">${esc(b.b)}…</span><span class="oy-d" id="oy-d1"></span></button>
+      </div>
+      <div class="row"><span class="score">${total ? `${score} of ${total} right · Streak ${PASS.data.streak}` : "Tap the earlier event or monument"}</span></div>
+      <div class="ans" id="oy-ans" aria-live="polite"></div></div>`;
+    stage.querySelectorAll(".oy-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if ($("oy-ans").innerHTML) return;
+        const pickIdx = +btn.dataset.p, olderIdx = a.y < b.y ? 0 : 1, ok = pickIdx === olderIdx;
+        total++; if (ok) score++;
+        PASS.record(ok);
+        $("oy-d0").textContent = a.d; $("oy-d1").textContent = b.d;
+        stage.querySelectorAll(".oy-btn").forEach((x, idx) => { x.disabled = true; if (idx === olderIdx) x.classList.add("right"); else if (idx === pickIdx) x.classList.add("wrong"); });
+        const diff = Math.abs(a.y - b.y);
+        $("oy-ans").innerHTML = `<div class="row"><strong>${ok ? "Right!" : "Not quite."}</strong><span class="status">${esc(olderIdx === 0 ? a.t : b.t)} came first—roughly ${fmt(diff)} years earlier.</span></div><div class="row"><button type="button" id="oy-next">Next pair</button></div>`;
+        $("oy-next").onclick = next;
+      };
+    });
+  };
+  next();
+}
+
+// Guess the Sacred Text (uses library.json)
+async function renderTextGame() {
+  const stage = $("play-stage");
+  stage.innerHTML = `<p class="status">Loading the 13 texts in the Library…</p>`;
+  let lib;
+  try { lib = await loadLib(); } catch (e) { stage.innerHTML = `<p class="status">Couldn't load library.json (${e.message}).</p>`; return; }
+  const books = lib.texts.filter((t) => lib.passages[t.id] && lib.passages[t.id].length);
+  let score = 0, total = 0;
+  const next = () => {
+    const chosen = books[Math.floor(Math.random() * books.length)];
+    const cands = lib.passages[chosen.id].filter(([, txt]) => txt && txt.length >= 60 && txt.length <= 420);
+    const p = (cands.length ? cands : lib.passages[chosen.id])[Math.floor(Math.random() * (cands.length || lib.passages[chosen.id].length))];
+    const opts = [chosen, ...books.filter((b) => b.id !== chosen.id).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+    stage.innerHTML = `<div class="game"><span class="where">Guess the Sacred Text · 13 books from Gilgamesh to Dante</span>
+      <p class="q" style="font-family:var(--scripture);font-size:19px">“${esc(p[1].slice(0, 360))}${p[1].length > 360 ? "…" : ""}”</p>
+      <div class="row">${opts.map((b) => `<button type="button" class="ghost qopt" data-id="${b.id}">${esc(b.name)}</button>`).join("")}</div>
+      <div class="row"><span class="score">${total ? `${score} of ${total} right · Streak ${PASS.data.streak}` : "Which book is this from?"}</span></div>
+      <div class="ans" id="tx-ans" aria-live="polite"></div></div>`;
+    stage.querySelectorAll("button.qopt").forEach((btn) => {
+      btn.onclick = () => {
+        if ($("tx-ans").innerHTML) return;
+        const ok = btn.dataset.id === chosen.id;
+        total++; if (ok) score++;
+        PASS.record(ok);
+        stage.querySelectorAll("button.qopt").forEach((b2) => { b2.disabled = true; if (b2.dataset.id === chosen.id) b2.classList.add("right"); else if (b2 === btn) b2.classList.add("wrong"); });
+        $("tx-ans").innerHTML = `<div class="row"><strong>${ok ? "Right!" : "Not quite."}</strong><span class="status">${esc(chosen.name)} (${esc(chosen.trad)}, ${esc(chosen.written)}) · ${esc(p[0])}</span></div>
+          <div class="row"><button type="button" id="tx-next">Next passage</button><button type="button" class="ghost" id="tx-open">Open in Library</button></div>`;
+        $("tx-next").onclick = next;
+        $("tx-open").onclick = () => openInLibrary(chosen.id);
+      };
+    });
+  };
+  next();
+}
+
+// Real Artifact or Hoax?
+function renderArtifactGame() {
+  const stage = $("play-stage");
+  let pool = [], score = 0, total = 0;
+  const next = () => {
+    if (!pool.length) pool = ARTIFACTS.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const art = pool.pop();
+    stage.innerHTML = `<div class="game"><span class="where">Real Artifact or Hoax?</span>
+      <img class="art-pic" src="img/${art[0]}.jpg" alt="${esc(art[1])}">
+      <p class="q">${esc(art[1])}</p>
+      <div class="row"><button type="button" class="qopt" data-v="true">Genuine Ancient</button><button type="button" class="ghost qopt" data-v="part">Disputed / Unsolved</button><button type="button" class="ghost qopt" data-v="myth">Hoax / Forgery</button>
+        <span class="score">${total ? `${score} of ${total} right · Streak ${PASS.data.streak}` : "Real, disputed, or fake?"}</span></div>
+      <div class="ans" id="ar-ans" aria-live="polite"></div></div>`;
+    stage.querySelectorAll("button.qopt").forEach((btn) => {
+      btn.onclick = () => {
+        if ($("ar-ans").innerHTML) return;
+        const ok = btn.dataset.v === art[2];
+        total++; if (ok) score++;
+        PASS.record(ok);
+        stage.querySelectorAll("button.qopt").forEach((b2) => { b2.disabled = true; if (b2.dataset.v === art[2]) b2.classList.add("right"); else if (b2 === btn) b2.classList.add("wrong"); });
+        $("ar-ans").innerHTML = `<div class="row"><strong>${ok ? "Right!" : "Not quite."}</strong>${pill([art[3], art[2]])}</div><p>${art[4]}</p><div class="row"><button type="button" id="ar-next">Next artifact</button><a class="ref" href="#${art[5]}">Explore section</a></div>`;
+        $("ar-next").onclick = next;
+      };
+    });
+  };
+  next();
 }
 
 // ---------- boot ----------

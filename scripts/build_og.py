@@ -21,7 +21,8 @@ FONT_URLS = {"sc": "imfellenglishsc/IMFeENsc28P.ttf", "rm": "imfellenglish/IMFeE
 W, H = 1200, 630
 NIGHT, GOLD, RED, PAPER, MUTED = (13, 18, 32), (217, 180, 90), (224, 102, 76), (244, 238, 226), (176, 168, 152)
 # Sections whose VIEW_INFO has no picture (glyph tiles and the scripture tools)
-FALLBACK = {"home": "flammarion", "kabbalah": "sefirot", "religions": "buddha", "arcs": "kjv", "verse": "isaiah", "path": "patmos",
+FALLBACK = {"home": "flammarion", "play": "flammarion", "east": "buddha", "africa": "ark", "banned": "voynich",
+            "kabbalah": "sefirot", "religions": "buddha", "arcs": "kjv", "verse": "isaiah", "path": "patmos",
             "ladder": "jerome", "myths": "eve", "theories": "vaticanus", "map": "piri", "people": "abraham",
             "translations": "jerome", "numbers": "voynich", "codes": "voynich"}
 EXTRA = {"home": ["Forbidden Knowledge", "Lost civilizations, secret societies, banned books and Bible codes, every claim checked against the sources"],

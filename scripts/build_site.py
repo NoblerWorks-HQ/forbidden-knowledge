@@ -20,8 +20,8 @@ SITE, DIST = ROOT / "site", ROOT / "dist"
 HOST = "forbidden.noblerworks.com"
 BASE = f"https://{HOST}"
 DESC = ("Lost civilizations, secret societies, banned books and Bible codes, every claim checked against the sources: "
-        "an 11,000-year scroll-through timeline, Giza theories, giants, alchemy, Gnostics, Templars, Rosicrucians, Freemasons and the Illuminati, the Book of Enoch, "
-        "the Quran and the Book of Mormon beside the KJV, and an honest test of Bible codes.")
+        "a 23,000-year scroll-through timeline, Giza theories, giants, alchemy, Gnostics, Templars, Rosicrucians, Freemasons and the Illuminati, the Book of Enoch, "
+        "banned books and undeciphered scripts, the Quran and the Book of Mormon beside the KJV, interactive games, and an honest test of Bible codes.")
 XREFS_PER_VERSE = 3
 MIN_VOTES = 5
 
