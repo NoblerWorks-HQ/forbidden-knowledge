@@ -458,8 +458,13 @@ ol.deny .t { white-space: normal; }
 .wmap-box { position: relative; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--sea); }
 .wmap-box canvas { width: 100%; height: 380px; display: block; cursor: pointer; }
 .wmap-info { margin-top: 10px; }
+/* Ambient night sky behind every page (the sky-script at the end of the body). Fixed under the content;
+   body's background propagates to the viewport, so z-index -1 still paints above it. */
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+@media print { #sky { display: none; } }
 </style>
 
+<canvas id="sky" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="mast">
     <div>
@@ -4528,4 +4533,189 @@ load().then(() => { $("loading").hidden = true; route(); setTimeout(homeData, 30
   $("loading").textContent = `Couldn't load the data (${err.message}). Reload the page to try again.`;
 });
 route();
+</script>
+<script>
+// ---------- ambient sky ----------
+// The living backdrop, cousin of gitGood's particle field and Semantix's GlyphField: a Flammarion night sky.
+// Stars drift in three depth layers, twinkle and join into faint constellations; esoteric glyphs (planetary
+// metals, alchemical triangles, runes, ankh, Hebrew and Greek letters) float and turn slowly; accent-tinted
+// nebula orbs wander; a shooting star crosses now and then; the pointer parts nearby stars and threads lines.
+// Same perf rules as GlyphField: 30 fps with dt-scaled motion, DPR capped at 1.5, orbs are one cached sprite,
+// lines batched into alpha bands, paused while the tab is hidden, a single static frame for reduced motion,
+// started only once the page is idle, and it thins itself once if the machine can't keep up.
+(() => {
+  "use strict";
+  const cv = document.getElementById("sky");
+  const ctx = cv && cv.getContext("2d");
+  if (!ctx) return;
+  const TARGET_FPS = 30, FRAME_MS = 1000 / TARGET_FPS, MAX_DPR = 1.5, LINK = 110, MOUSE_R = 140, BANDS = 4;
+  const GLYPHS = "☉☽☿♀♂♃♄△▽☥✠ᚠᚢᚦᚨᚱᚲᛟאשמΑΩΔ✶✦⊕".split("").filter((c) => c.trim());
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let W = 0, H = 0, dpr = 1, stars = [], glyphs = [], orbs = [], meteor = null, nextMeteor = 0;
+  let accent = "#f97316", ink = "#fafafa", dark = true, orbSprite = null, scale = 1, degraded = false;
+  const mouse = { x: -9999, y: -9999 };
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function readTheme() {
+    const cs = getComputedStyle(document.documentElement);
+    accent = cs.getPropertyValue("--accent").trim() || accent;
+    ink = cs.getPropertyValue("--ink").trim() || ink;
+    const bg = cs.getPropertyValue("--bg").trim();
+    dark = !/^#f/i.test(bg); // light theme bg is #fafafa
+    // One soft accent disc, blitted for every orb (a gradient per orb per frame was the costliest thing in GlyphField)
+    const R = 256, o = document.createElement("canvas");
+    o.width = o.height = R * 2;
+    const g = o.getContext("2d"), rg = g.createRadialGradient(R, R, 0, R, R, R);
+    rg.addColorStop(0, accent); rg.addColorStop(0.45, accent + "55"); rg.addColorStop(1, accent + "00");
+    g.fillStyle = rg; g.fillRect(0, 0, R * 2, R * 2);
+    orbSprite = o;
+  }
+
+  function build() {
+    const area = (W * H) / (1920 * 1080);
+    const nStars = Math.round(Math.max(30, Math.min(140, area * 140)) * scale);
+    const nGlyphs = Math.round(Math.max(8, Math.min(26, area * 26)) * scale);
+    stars = Array.from({ length: nStars }, (_, i) => {
+      const layer = i < nStars * 0.3 ? 0 : i < nStars * 0.65 ? 1 : 2, m = [0.25, 0.55, 1][layer];
+      return { x: rnd(0, W), y: rnd(0, H), vx: rnd(-0.25, 0.25) * m, vy: rnd(-0.2, 0.2) * m, layer,
+        r: [rnd(0.5, 1), rnd(0.8, 1.5), rnd(1.2, 2.2)][layer], a: [rnd(0.3, 0.5), rnd(0.45, 0.7), rnd(0.6, 0.95)][layer],
+        tw: rnd(0, Math.PI * 2), tws: rnd(0.02, 0.06), tinted: Math.random() < 0.22 };
+    });
+    glyphs = Array.from({ length: nGlyphs }, () => ({ ch: GLYPHS[(Math.random() * GLYPHS.length) | 0], x: rnd(0, W), y: rnd(0, H),
+      vx: rnd(-0.12, 0.12), vy: rnd(-0.18, -0.03), size: Math.round(rnd(16, 40) / 4) * 4, rot: rnd(-0.4, 0.4), vr: rnd(-0.002, 0.002),
+      a: rnd(0.12, 0.26), ph: rnd(0, Math.PI * 2), tinted: Math.random() < 0.5 }));
+    orbs = Array.from({ length: 3 }, () => ({ x: rnd(0, W), y: rnd(0, H), size: rnd(260, 520), ang: rnd(0, Math.PI * 2), sp: rnd(0.08, 0.18), a: rnd(0.08, 0.14) }));
+  }
+
+  function resize() {
+    dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  let t = 0;
+  function step(dt) {
+    t += 0.008 * dt;
+    for (const o of orbs) {
+      o.ang += 0.002 * dt; o.x += Math.cos(o.ang) * o.sp * dt; o.y += Math.sin(o.ang * 0.7) * o.sp * dt;
+      if (o.x < -o.size) o.x = W + o.size; else if (o.x > W + o.size) o.x = -o.size;
+      if (o.y < -o.size) o.y = H + o.size; else if (o.y > H + o.size) o.y = -o.size;
+    }
+    for (const s of stars) {
+      s.tw += s.tws * dt;
+      const dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.hypot(dx, dy), R = 70 + s.layer * 25;
+      if (d < R && d > 0) { const f = ((R - d) / R) * (0.25 + s.layer * 0.2) * 0.08 * dt; s.vx += (dx / d) * f; s.vy += (dy / d) * f; }
+      const damp = Math.pow(0.99, dt);
+      s.vx = s.vx * damp + (s.vx > 0 ? 0.0006 : -0.0006) * dt; s.vy *= damp;
+      s.x += (s.vx + Math.sin(t * 1.3 + s.y * 0.006) * 0.06 * (s.layer + 1)) * dt;
+      s.y += (s.vy + Math.cos(t * 1.1 + s.x * 0.006) * 0.05 * (s.layer + 1)) * dt;
+      if (s.x < -10) s.x = W + 10; else if (s.x > W + 10) s.x = -10;
+      if (s.y < -10) s.y = H + 10; else if (s.y > H + 10) s.y = -10;
+    }
+    for (const g of glyphs) {
+      g.x += g.vx * dt; g.y += g.vy * dt; g.rot += g.vr * dt; g.ph += 0.01 * dt;
+      if (g.y < -40) { g.y = H + 40; g.x = rnd(0, W); } if (g.x < -40) g.x = W + 40; else if (g.x > W + 40) g.x = -40;
+    }
+    if (!meteor && t > nextMeteor) {
+      const fromLeft = Math.random() < 0.5;
+      meteor = { x: fromLeft ? rnd(-50, W * 0.4) : rnd(W * 0.6, W + 50), y: rnd(-30, H * 0.35), vx: (fromLeft ? 1 : -1) * rnd(9, 13), vy: rnd(3.5, 5.5), life: 1 };
+      nextMeteor = t + rnd(0.6, 1.4); // ~5-12 s at 30 fps
+    }
+    if (meteor) { meteor.x += meteor.vx * dt; meteor.y += meteor.vy * dt; meteor.life -= 0.022 * dt; if (meteor.life <= 0) meteor = null; }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // nebula orbs
+    ctx.globalCompositeOperation = dark ? "lighter" : "source-over";
+    for (const o of orbs) { ctx.globalAlpha = o.a * (dark ? 1 : 0.7) * (0.85 + 0.15 * Math.sin(t * 2 + o.ang)); ctx.drawImage(orbSprite, o.x - o.size, o.y - o.size, o.size * 2, o.size * 2); }
+    ctx.globalCompositeOperation = "source-over";
+    // constellation lines, batched into alpha bands
+    const bands = Array.from({ length: BANDS }, () => new Path2D());
+    let used = false;
+    for (let i = 0; i < stars.length; i++) {
+      const a = stars[i]; if (a.layer === 0) continue;
+      for (let j = i + 1; j < stars.length; j++) {
+        const b = stars[j]; if (b.layer === 0) continue;
+        const dx = a.x - b.x; if (dx > LINK || dx < -LINK) continue;
+        const dy = a.y - b.y, d = Math.hypot(dx, dy);
+        if (d < LINK) { const k = Math.min(BANDS - 1, ((1 - d / LINK) * BANDS) | 0); bands[k].moveTo(a.x, a.y); bands[k].lineTo(b.x, b.y); used = true; }
+      }
+      const dx = a.x - mouse.x, dy = a.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < MOUSE_R) { const k = Math.min(BANDS - 1, ((1 - d / MOUSE_R) * BANDS) | 0); bands[k].moveTo(mouse.x, mouse.y); bands[k].lineTo(a.x, a.y); used = true; }
+    }
+    if (used) {
+      ctx.strokeStyle = accent; ctx.lineWidth = 0.7;
+      for (let k = 0; k < BANDS; k++) { ctx.globalAlpha = ((k + 1) / BANDS) * (dark ? 0.3 : 0.2); ctx.stroke(bands[k]); }
+    }
+    // stars: soft halo + core, two fill styles total
+    const starA = dark ? 1 : 0.55;
+    for (const pass of [false, true]) {
+      ctx.fillStyle = pass ? accent : ink;
+      for (const s of stars) {
+        if (s.tinted !== pass) continue;
+        const tw = 0.65 + 0.35 * Math.sin(s.tw), r = s.r * (0.85 + 0.25 * Math.sin(s.tw));
+        ctx.globalAlpha = s.a * tw * starA * 0.18; ctx.beginPath(); ctx.arc(s.x, s.y, r * 3, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = s.a * tw * starA; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 6.283); ctx.fill();
+      }
+    }
+    // esoteric glyphs, grouped by size so ctx.font is set a handful of times
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const bySize = {};
+    for (const g of glyphs) (bySize[g.size] = bySize[g.size] || []).push(g);
+    for (const size in bySize) {
+      ctx.font = `${size}px "IM Fell English SC", "Segoe UI Symbol", "Noto Sans Symbols", serif`;
+      for (const g of bySize[size]) {
+        ctx.fillStyle = g.tinted ? accent : ink;
+        ctx.globalAlpha = g.a * (0.7 + 0.3 * Math.sin(g.ph)) * (dark ? 1 : 0.75);
+        ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.rot); ctx.fillText(g.ch, 0, 0); ctx.restore();
+      }
+    }
+    // shooting star
+    if (meteor) {
+      const len = 14, tx = meteor.x - meteor.vx * len, ty = meteor.y - meteor.vy * len;
+      const gr = ctx.createLinearGradient(meteor.x, meteor.y, tx, ty);
+      gr.addColorStop(0, ink); gr.addColorStop(0.25, accent); gr.addColorStop(1, "transparent");
+      ctx.globalAlpha = Math.min(1, meteor.life * 1.5) * (dark ? 0.8 : 0.5); ctx.strokeStyle = gr; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(meteor.x, meteor.y); ctx.lineTo(tx, ty); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let raf = 0, last = 0, acc = 0, costSum = 0, costN = 0;
+  function loop(now) {
+    raf = requestAnimationFrame(loop);
+    if (!last) last = now;
+    const el = now - last;
+    if (el < FRAME_MS - 1) return;
+    last = now;
+    const dt = Math.min(el / (1000 / 60), 4); // 1 == one 60 fps frame; clamp after a stall
+    const t0 = performance.now(); step(dt); draw(); acc = performance.now() - t0;
+    costSum += acc; costN++;
+    if (costN === 90) { // degrade once if the field eats over a third of its frame budget
+      if (!degraded && costSum / costN > FRAME_MS / 3) { degraded = true; scale = 0.55; build(); }
+      costSum = costN = 0;
+    }
+  }
+  const start = () => { if (!raf && !document.hidden && !reduce.matches) { last = 0; raf = requestAnimationFrame(loop); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const still = () => { stop(); draw(); };
+
+  function begin() {
+    readTheme(); resize();
+    if (reduce.matches) still(); else start();
+    window.addEventListener("resize", () => { resize(); if (reduce.matches || !raf) draw(); });
+    window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    reduce.addEventListener("change", () => (reduce.matches ? still() : start()));
+    // applyTheme() rewrites the inline --accent and data-theme on <html>: recolour live, no rebuild
+    new MutationObserver(() => { readTheme(); if (!raf) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readTheme(); if (!raf) draw(); });
+  }
+  const schedule = () => ("requestIdleCallback" in window ? requestIdleCallback(begin, { timeout: 2500 }) : setTimeout(begin, 1200));
+  if (document.readyState === "complete") schedule(); else window.addEventListener("load", schedule, { once: true });
+})();
 </script>

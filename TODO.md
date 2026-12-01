@@ -5,6 +5,7 @@ Working task list for **forbidden-knowledge**. Read this at the start of a work 
 ---
 
 ## Prototype (2026-11-01)
+- [x] 2026-12-01 Animated night-sky background on every page (stars + constellations, floating esoteric glyphs, accent nebulae, shooting stars; follows accent/theme, reduced-motion static, 30 fps, self-degrades), like gitGood/Semantix
 - [x] 2026-11-02 Who Copied Whom chart (Faiths & Texts): 8 texts, 18 nodes, 16 links (solid = documented, dashed = parallel/claimed) with click-through detail; app strip now uses each product's social image (site/img/app-*.jpg). Left: republish the claude.ai artifact (140 images)
 - [x] 2026-11-10 fact-check: 437 cards checked, 92 fixes + 28 calls applied (docs/FACT-CHECK-2026-11.md), live on forbidden.noblerworks.com 2026-11-10
 - [ ] 2026-11-30 Fact-check the 37 cards in the East, Africa and Banned hubs (added after docs/FACT-CHECK-2026-11.md); other gaps in BACKLOG.md "Content gaps audit"
