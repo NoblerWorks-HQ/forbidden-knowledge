@@ -638,3 +638,22 @@ Sources per card:
 - Christian Rosenkreutz was a real man: https://en.wikipedia.org/wiki/Christian_Rosenkreuz
 - Rosicrucians began in ancient Egypt: https://en.wikipedia.org/wiki/Rosicrucian_Order,_AMORC ; https://rosicrucian.org/history
 - Rosicrucians and Freemasons: https://en.wikipedia.org/wiki/Societas_Rosicruciana_in_Anglia ; https://en.wikipedia.org/wiki/Rosicrucianism
+
+## Follow-up, 2026-12-02: India & China, Africa & Pacific, Banned hubs (37 cards)
+
+All 37 cards added 2026-11-30 (EAST_CARDS 12, AFRICA_CARDS 11, BANNED_CARDS 14) read against sources; the ones that looked shaky were opened. 10 fixes applied, no open decisions.
+
+Fixes:
+- Nine Unknown Men: founding date is "around 270 BC" in the Pauwels/Bergier telling, not 273 BC. (https://en.wikipedia.org/wiki/Nine_Unknown_Men)
+- Iron Pillar of Delhi: "lack of sulfur/manganese" unsourced; the mechanism is high phosphorus (no lime in the furnace) forming an iron hydrogen phosphate film. Dated "around AD 400" (Chandragupta II, r. c. 375-415). (https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi)
+- Qin mercury: "patterns resembling a map" unsupported; now "far above the countryside, fits Sima Qian; some put part down to pollution". (https://en.wikipedia.org/wiki/Mausoleum_of_Qin_Shi_Huang)
+- I Ching and Leibniz: verdict was "Real"; Leibniz had binary by 1679 and Bouvet's 1701 letters showed a parallel, so verdict now "Matched it; did not inspire it" (part). (https://en.wikipedia.org/wiki/Binary_number)
+- Gunung Padang: the paper claimed "as far back as 27,000 years", not "25,000-27,000". (https://en.wikipedia.org/wiki/Gunung_Padang)
+- Lemuria and Mu: Mu began with Brasseur de Bourbourg's 1864 misreading of the Troano (Madrid) Codex; Le Plongeon built on it. (https://en.wikipedia.org/wiki/Mu_(mythical_lost_continent))
+- Index of Banned Books: "Protestant printers used it as a bestseller catalogue" has no source; dropped. Named authors confirmed. (https://en.wikipedia.org/wiki/Index_Librorum_Prohibitorum)
+- Phaistos Disc: "45 unique signs appear on no other object" overstated (one sign matches a potter's mark); now "45 distinct stamped signs match no other known inscription". (https://en.wikipedia.org/wiki/Phaistos_Disc)
+- Tarot: Court de Gébelin did claim Egypt and Thoth (1781); the 22 Hebrew letters link was the Comte de Mellet's essay in the same volume, Kabbalah mapping came later. (https://en.wikipedia.org/wiki/Antoine_Court_de_G%C3%A9belin)
+
+Checked and left as written (well-known, consistent with Wikipedia): Indus script, Mohenjo-daro "nuclear war", Vimanas (1918-23 dictation, IISc 1974), China's pyramids, Yonaguni, Terracotta chromium (2019 Sci. Rep.), Nestorian Stele, Qin book burning; Ark at Aksum, Sudan's pyramids (Ferlini 1834), Great Zimbabwe, Timbuktu (~350,000 evacuated), Rapa Nui, Rongorongo (2024 date 1493-1509), Nan Madol, Derinkuyu, Malta; Voynich (1404-1438), Alexandria, Landa (Maní 1562, four codices), Codex Gigas (74.8 kg, one scribe, 20-30 years), Piri Reis, Linear A, Antikythera, Baghdad Battery, Key of Solomon, Enochian, witch-trial numbers (Voigt 1784), Bruno.
+
+Not a fact error but worth a look: Derinkuyu (Turkey) and Malta sit in the "Africa & Pacific" hub.
