@@ -8,6 +8,7 @@ Working task list for **forbidden-knowledge**. Read this at the start of a work 
 - [ ] 2027-01-13 Judge: Google dropped the site. Search Console impressions went from 1,297 (11-01..12) to 0 (11-22..12-04), and URL Inspection says the homepage is "Crawled - currently not indexed" (crawled 11-18). Same judge date as the z2h prune. Still 0? Prune thin pages the way z2h did.
 
 ## Prototype (2026-11-01)
+- [x] 2026-12-06 Vedas & Epics hub (Ancient menu): 13 text cards + 8 modern-claim cards (Brahmashira, Oppenheimer's Gita line, Kakudmi, the 4.32-billion-year kalpa, the 1960 'ten thousand suns' collage...), date strip, 3 PD images, OG image; 20 claims checked against Ganguli/Bhagavata (11 fixed before publish).
 - [x] 2026-12-01 Animated night-sky background on every page (stars + constellations, floating esoteric glyphs, accent nebulae, shooting stars; follows accent/theme, reduced-motion static, 30 fps, self-degrades), like gitGood/Semantix
 - [x] 2026-11-02 Who Copied Whom chart (Faiths & Texts): 8 texts, 18 nodes, 16 links (solid = documented, dashed = parallel/claimed) with click-through detail; app strip now uses each product's social image (site/img/app-*.jpg). Left: republish the claude.ai artifact (140 images)
 - [x] 2026-11-10 fact-check: 437 cards checked, 92 fixes + 28 calls applied (docs/FACT-CHECK-2026-11.md), live on forbidden.noblerworks.com 2026-11-10

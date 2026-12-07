@@ -778,6 +778,16 @@ ol.deny .t { white-space: normal; }
     <div class="cards" id="east-cards"></div>
   </section>
 
+  <section id="v-vedic" hidden>
+    <h2>Vedas &amp; Epics</h2>
+    <p class="lede">The Hindu texts that read like science fiction: a god-weapon that blights the womb, a king who comes home to find ages have passed, a day of creation 4.32 billion years long, a flying city, and the line Oppenheimer remembered at the first atomic test. Each claim is checked against the text, with the modern myths built on top of them.</p>
+    <div class="chart" id="vedic-chrono"></div>
+    <h2 class="sub">What the texts say</h2>
+    <div class="cards" id="vedic-text"></div>
+    <h2 class="sub">Modern claims about them</h2>
+    <div class="cards" id="vedic-claims"></div>
+  </section>
+
   <section id="v-africa" hidden>
     <h2>Africa &amp; the Pacific</h2>
     <p class="lede">Sudan's forgotten pyramids, Ethiopia's Ark of the Covenant, Great Zimbabwe, Timbuktu's manuscripts, Easter Island's moai and rongorongo, Nan Madol, Gunung Padang, Malta's ancient temples, and the lost-continent myths of Mu and Lemuria.</p>
@@ -1194,8 +1204,8 @@ const PASS = (() => {
 })();
 
 // ---------- routing ----------
-const VIEWS = ["home", "play", "dante", "egypt", "phoenicia", "mesopotamia", "east", "africa", "banned", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "library", "copied", "religions", "philosophy", "lost", "conspiracies", "arcs", "timeline", "verse", "path", "ladder", "myths", "theories", "map", "canon", "history", "people", "translations", "numbers", "codes"];
-const INIT = { home: initHome, play: initPlay, egypt: initEgypt, phoenicia: initPhoenicia, mesopotamia: initMesopotamia, east: initEast, africa: initAfrica, banned: initBanned, cults: initCults, kabbalah: initKabbalah, americas: initAmericas, olmec: initOlmec, maya: initMaya, ufo: initUfo, north: initNorth, aliens: initAliens, dante: initDante, arcs: initArcs, verse: () => showVerse(parseRef($("verse-in").value)), path: runPath, ladder: initLadder, myths: initMyths, theories: initTheories, map: initMap, canon: initCanon, history: initHistory, library: initLibrary, copied: initCopied, religions: initReligions, philosophy: initPhilosophy, lost: initLost, traditions: initTraditions, conspiracies: initConspiracies, timeline: initTimeline, people: initPeople, translations: initTranslations, numbers: initNumbers, codes: runCodes };
+const VIEWS = ["home", "play", "dante", "egypt", "phoenicia", "mesopotamia", "east", "vedic", "africa", "banned", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "library", "copied", "religions", "philosophy", "lost", "conspiracies", "arcs", "timeline", "verse", "path", "ladder", "myths", "theories", "map", "canon", "history", "people", "translations", "numbers", "codes"];
+const INIT = { home: initHome, play: initPlay, egypt: initEgypt, phoenicia: initPhoenicia, mesopotamia: initMesopotamia, east: initEast, vedic: initVedic, africa: initAfrica, banned: initBanned, cults: initCults, kabbalah: initKabbalah, americas: initAmericas, olmec: initOlmec, maya: initMaya, ufo: initUfo, north: initNorth, aliens: initAliens, dante: initDante, arcs: initArcs, verse: () => showVerse(parseRef($("verse-in").value)), path: runPath, ladder: initLadder, myths: initMyths, theories: initTheories, map: initMap, canon: initCanon, history: initHistory, library: initLibrary, copied: initCopied, religions: initReligions, philosophy: initPhilosophy, lost: initLost, traditions: initTraditions, conspiracies: initConspiracies, timeline: initTimeline, people: initPeople, translations: initTranslations, numbers: initNumbers, codes: runCodes };
 const rendered = {};
 let curView = null;
 function route() {
@@ -1227,7 +1237,7 @@ function go(view) { if (location.hash !== "#" + view) location.hash = view; else
 // ---------- navigation ----------
 const NAV = {
   primary: ["timeline", "play"],
-  ancient: ["mesopotamia", "egypt", "phoenicia", "east", "africa", "cults", "north", "olmec", "maya", "americas"],
+  ancient: ["mesopotamia", "egypt", "phoenicia", "east", "vedic", "africa", "cults", "north", "olmec", "maya", "americas"],
   unexplained: ["lost", "aliens", "ufo", "conspiracies"],
   hidden: ["banned", "traditions", "kabbalah", "dante"],
   faiths: ["religions", "library", "copied", "canon", "history", "philosophy"],
@@ -1246,6 +1256,7 @@ const VIEW_INFO = {
   phoenicia: ["Phoenicians", "The alphabet traced into Hebrew, Greek and Latin, a Phoenician name writer, Carthage and Tyre", "tyreships"],
   mesopotamia: ["Mesopotamia", "Sumer, Babylon and Assyria: the first writing, the first flood story, the Tower of Babel and the Anunnaki", "babel"],
   east: ["India & China", "Indus Valley, vimanas, Ashoka's Nine Unknown, Qin's mercury tomb, Chinese pyramids, I Ching and Yonaguni", "buddha"],
+  vedic: ["Vedas & Epics", "Brahmastra, Oppenheimer's Gita line, Kakudmi's time slip, the 4.32-billion-year day and the flying city of Saubha", "razmnama"],
   africa: ["Africa & Pacific", "Sudan's pyramids, Ethiopia's Ark, Great Zimbabwe, Timbuktu, Easter Island, Nan Madol, Gunung Padang and Malta", "ark"],
   banned: ["Banned & Undeciphered", "Voynich, Library of Alexandria, the Index of Banned Books, Codex Gigas, Piri Reis, Linear A, Tarot and grimoires", "voynich"],
   cults: ["Mystery Cults", "Eleusis, Orpheus, Pythagoras, the Oracle of Delphi, Zoroaster, the Magi and Mithras", "delphi"],
@@ -1384,7 +1395,7 @@ function focusTarget(id) {
 
 // ---------- search ----------
 // History redraws its canvas when shown, so it is safe to render while hidden; canvas views without a redraw are left out
-const SEARCHABLE = ["lost", "east", "africa", "banned", "dante", "egypt", "phoenicia", "mesopotamia", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "conspiracies", "religions", "philosophy", "theories", "canon", "history"];
+const SEARCHABLE = ["lost", "east", "vedic", "africa", "banned", "dante", "egypt", "phoenicia", "mesopotamia", "cults", "kabbalah", "americas", "olmec", "maya", "north", "aliens", "ufo", "traditions", "conspiracies", "religions", "philosophy", "theories", "canon", "history"];
 // Render the card views in the background so search and the home page can see every card
 function warmViews() {
   if (!D) return;
@@ -2796,6 +2807,9 @@ const IMG = {
   cyrus: ["The Cyrus Cylinder", "British Museum", "Cyrus Cylinder, Babylon, Iraq, mid 500s BC, cuneiform on clay - British Museum - DSC01316.jpg"],
   eleusis: ["Demeter, Persephone and Triptolemos, the goddesses of Eleusis", "Eleusis, 5th century BC", "Votive relief showing Demeter, Persephone and Triptolemos, Eleusis, 4th c BC.jpg"],
   confucius: ["Confucius", "Kong family mansion, Qufu", "Confucius Portrait, Kongzi (Confucius) Family Mansion, Qufu (13044335945).jpg"],
+  razmnama: ["Arjuna battles Raja Tamradhvaja, from the Razmnama, Akbar's Persian Mahabharata", "Met Museum, c. 1616", "\"Arjuna Battles Raja Tamradhvaja\", Folio from a Razmnama MET DP104237.jpg"],
+  vishvarupa: ["Vishvarupa: Krishna shows Arjuna his cosmic form (Bhagavad Gita 11)", "Brooklyn Museum, c. 1820", "Brooklyn Museum - Vishvarupa The Cosmic Form of Krishna.jpg"],
+  pushpaka: ["Rama, Sita and Lakshmana fly home to Ayodhya in the Pushpaka", "National Museum, New Delhi; Malwa, mid 17th century", "Rama and Sita, with Lakshmana returning to Ayodhya.jpg"],
   buddha: ["A Buddha from Gandhara, where Greek and Indian art met", "Musée Guimet", "Standing Buddha Gandhara. Musée des arts asiatiques Guimet.jpg"],
   vaticanus: ["Matthew in Codex Vaticanus, a 4th-century Greek Bible whose Old Testament is the Septuagint", "Vatican Library", "Codex Vaticanus Matthew 1,22-2,18.jpg"],
   paul: ["St Paul preaching at Athens", "Raphael, 1515", "Raphael - St Paul Preaching at Athens c.1515-6.jpg"],
@@ -4210,6 +4224,41 @@ function initEast() {
   $("east-chrono").innerHTML = chronoStrip(-2600, 1800, EAST_CHRONO, EAST_MARKS, "Ancient India and China from the Indus Valley to Leibniz");
   $("east-cards").innerHTML = EAST_CARDS.map(cardImg).join("");
   wireGo($("east-cards"));
+}
+
+// ---------- vedas & epics ----------
+const VEDIC_CHRONO = [[-1500, -1000, "Rigveda"], [-800, -400, "Upanishads", true], [-400, 400, "Epics take shape"], [400, 1500, "Puranas", true]];
+const VEDIC_MARKS = [[-3102, "Kali Yuga epoch (tradition)"], [-650, "Shulba Sutras"], [499, "Aryabhata"], [628, "Brahmagupta"], [1350, "Sayana"], [1794, "Indian nose job in London"], [1945, "Trinity test"]];
+const VEDIC_TEXT = [
+  { c: "The Brahmashira: a god-weapon that could burn the worlds", v: ["In the text", "true"], img: "razmnama", b: "After his night massacre of the sleeping Pandava camp, Ashwatthama looses the Brahmashira weapon from a blade of grass, and Arjuna fires his own to meet it. The sages Narada and Vyasa step between “those two blazing weapons” because their clash would destroy the worlds. Arjuna withdraws his; Ashwatthama cannot, and turns it on the wombs of the Pandava women (<em>Sauptika Parva</em> 13–16). The heir Parikshit is born dead, and Krishna revives him (<em>Ashvamedhika Parva</em> 69). It reads like a doomsday weapon, but it is launched by mantra and stopped by holy men: epic magic, not physics.", also: [["east", "Vimanas and Mohenjo-daro"], ["aliens", "Ancient Aliens"]] },
+  { c: "“Now I am become Death, the destroyer of worlds”", v: ["Real", "true"], img: "vishvarupa", b: "J. Robert Oppenheimer learned Sanskrit at Berkeley from Arthur W. Ryder in 1933. In a 1965 NBC documentary he said the first atomic test, Trinity, on 16 July 1945, brought to mind <em>Bhagavad Gita</em> 11.32, where Krishna reveals his cosmic form to Arjuna. The Sanskrit word is <em>kāla</em>, “time”; Ryder and Ganguli both render it “Death”. A few verses earlier (11.12) the form shines like “a thousand suns” bursting into the sky, the line behind Robert Jungk's book <em>Brighter than a Thousand Suns</em> (German 1956, English 1958).", also: [["library", "Read the Gita"]] },
+  { c: "King Kakudmi's time slip", v: ["In the text", "true"], b: "In the <em>Bhagavata Purana</em> (9.3), King Kakudmi takes his daughter Revati to Brahma's realm to ask whom she should marry. They wait politely while Brahma listens to a gandharva performance. Brahma laughs: in that short wait, 27 cycles of the four ages have passed on Earth, and everyone they knew is long dead. Revati marries Krishna's brother Balarama; the <em>Vishnu Purana</em> adds that, being from an earlier and taller age, she was too tall, so he shortened her with his plough. It is often called the first time-dilation story.", also: [] },
+  { c: "A day of creation lasts 4.32 billion years", v: ["Real numbers", "true"], b: "Puranic cosmology counts in vast cycles: a great age (<em>maha-yuga</em>) is 4,320,000 years, a thousand of them make one day of Brahma (a <em>kalpa</em>), 4.32 billion years, and Brahma lives 100 of his years, about 311 trillion human years before the universe dissolves and begins again. Carl Sagan, in <em>Cosmos</em> (1980), called Hinduism the only great faith in which the time scales correspond, “no doubt by accident”, to those of modern cosmology. Earth is about 4.54 billion years old.", also: [["religions", "World religions"]] },
+  { c: "The Creation Hymn ends in doubt", v: ["In the text", "true"], b: "The <em>Nasadiya Sukta</em> (Rigveda 10.129), from a collection composed about 1500–1000 BC, asks what there was before there was being or non-being, and who can say how creation arose. It ends with a shrug rare in any scripture: the one who looks down from the highest heaven surely knows, “or perhaps he does not know”.", also: [["philosophy", "Philosophy"]] },
+  { c: "Saubha, the flying city that could vanish", v: ["In the text", "true"], b: "In the <em>Vana Parva</em> (sections 14–22), King Shalva attacks Krishna's city of Dwaraka from the Saubha, a “car of precious metals capable of going anywhere at will”. In the fight it vanishes “through illusion” and reappears; Krishna finally hurls his discus, the Sudarshana, which goes through it “even as a saw divideth a tall tree”. Later retellings, such as the <em>Bhagavata Purana</em>, make it an iron city in the sky.", also: [["east", "Vimanas"]] },
+  { c: "Sanjaya watched the whole war from the palace", v: ["In the text", "true"], b: "Before the battle of Kurukshetra, the sage Vyasa offers the blind king Dhritarashtra sight to watch it; he declines, so Vyasa gives the charioteer Sanjaya “celestial vision” instead (<em>Bhishma Parva</em> 2). Sanjaya sees every part of the field, even thoughts, and narrates it to the king. The whole <em>Bhagavad Gita</em> is told as his report.", also: [["library", "Read the Gita"]] },
+  { c: "Ashwatthama was cursed to wander for 3,000 years", v: ["In the text; sightings are folklore", "part"], b: "For the Brahmashira and the massacre, Krishna curses him: “For 3,000 years thou shalt wander over this earth, without a companion”, and “the stench of pus and blood shall emanate from thee” (<em>Sauptika Parva</em> 16). Because the curse has not yet run out by traditional reckoning, folk tales across India report meetings with a wounded stranger asking for oil for his forehead.", also: [] },
+  { c: "The Pushpaka, a flying chariot", v: ["In the text", "true"], img: "pushpaka", b: "In the <em>Ramayana</em> the Pushpaka is a flying palace-chariot that moves at its rider's wish. Ravana seized it from his half-brother Kubera, god of wealth; after Ravana's defeat Rama flies home to Ayodhya in it with Sita and Lakshmana, then returns it to Kubera. Painters often show it drawn by geese.", also: [["east", "Vimanas: the 1918 'manual'"]] },
+  { c: "An iron bolt destroys Krishna's clan", v: ["In the text", "true"], b: "In the <em>Mausala Parva</em>, young men dress Krishna's son Samba as a pregnant woman to mock visiting sages, who curse him to give birth to “a fierce iron bolt” that will destroy the Vrishnis and Andhakas. The king has it ground to powder and thrown into the sea. Omens follow: rats and mice gnaw “the hair and nails of slumbering men” and pots crack for no reason. In a drunken quarrel the men kill each other with blades of grass that each “become a terrible bolt having the force of thunder”, and the ocean floods Dwaraka (sections 1–7). The <em>Vishnu</em> and <em>Bhagavata</em> Puranas add that the grass grew from the iron powder.", also: [] },
+  { c: "Aryabhata said the Earth spins", v: ["Real", "true"], b: "In the <em>Aryabhatiya</em> (AD 499), the astronomer Aryabhata wrote that the stars' daily motion is an illusion caused by the Earth turning on its axis, explained eclipses by the shadows of the Earth and Moon, and gave pi as 62,832 ÷ 20,000 = 3.1416, which he called approximate.", also: [] },
+  { c: "Zero, negative numbers and the right-angle rule", v: ["Real", "true"], b: "Baudhayana's <em>Shulba Sutra</em> (c. 800–500 BC), a manual for building fire altars, states that the diagonal of a rectangle makes the area of both sides together: the Pythagorean rule. Brahmagupta's <em>Brahmasphutasiddhanta</em> (AD 628) gives the first rules for arithmetic with zero and negative numbers (“fortunes” and “debts”). The number system the world now uses came from India through the Arab world.", also: [["maya", "Maya zero"]] },
+  { c: "The Sushruta Samhita describes a nose job", v: ["Real", "true"], b: "The surgical classic of ancient India, composed from perhaps the last centuries BC and revised into its surviving form by about AD 500, gives the first written record of rebuilding a nose with a flap of skin from the cheek. In October 1794 <em>The Gentleman's Magazine</em> in London reported Indian surgeons rebuilding noses with a forehead flap, and Joseph Carpue's operations of 1814 brought the method into European surgery.", also: [] },
+];
+const VEDIC_CLAIMS = [
+  { c: "The Mahabharata describes a nuclear blast: “brighter than ten thousand suns… their hair and nails fell out”", v: ["Myth: a 1960 collage", "myth"], b: "The viral passage (a single projectile charged with all the power of the universe, an incandescent column of smoke and flame, an iron thunderbolt, hair and nails falling out, birds turning white) is in no translation of the epic. It first appears in Pauwels and Bergier's <em>The Morning of the Magicians</em> (1960), stitched together from real lines: the <em>Mausala Parva</em>'s iron bolt and its omens, where mice eat sleepers' hair and nails and pale birds appear. David Hatcher Childress later ran the pieces together as one “poem” and added soldiers throwing themselves into streams. The closest real battle image is Ashwatthama's Agneya fire weapon, after which “the very waters heated” (<em>Drona Parva</em> 201).", also: [["east", "The Mohenjo-daro 'nuclear war'"], ["aliens", "Ancient Aliens"]] },
+  { c: "The Kurukshetra war happened in 3102 BC", v: ["Traditional date, not history", "part"], b: "Tradition starts the Kali Yuga, our present dark age, on 18 February 3102 BC, around Krishna's departure from the world. The earliest surviving use of that date is the astronomer Aryabhata's in AD 499, who said he was 23 when 3,600 years of it had passed. Archaeologists who see a historical core in the war look to the Iron Age: B. B. Lal dated the Painted Grey Ware layers at Hastinapura and other epic sites to about 900 BC.", also: [] },
+  { c: "Gandhari's hundred sons were test-tube babies", v: ["Myth (modern reading)", "myth"], b: "In the <em>Adi Parva</em>, Gandhari carries for two years and delivers a hard lump of flesh “like unto an iron ball”; Vyasa divides it into 101 thumb-sized pieces kept in pots of ghee, which become a hundred sons and a daughter. At the Indian Science Congress in January 2019, Andhra University's vice-chancellor G. Nageswara Rao called this proof of ancient stem-cell and test-tube technology. The Indian Science Congress Association distanced itself from the talk: it is a miracle story, not a protocol.", also: [] },
+  { c: "Ganesha's elephant head proves ancient plastic surgery", v: ["Myth (modern reading)", "myth"], b: "Opening a Mumbai hospital on 25 October 2014, Prime Minister Narendra Modi said the god Ganesha's elephant head showed that a plastic surgeon existed in ancient times, and that Karna's birth outside his mother's womb showed genetic science. Ganesha's head is myth; India's real early surgery is in the <em>Sushruta Samhita</em>, which needs no exaggeration.", also: [] },
+  { c: "NASA photos prove Rama's bridge is man-made", v: ["Myth", "myth"], b: "Adam's Bridge (Rama Setu) is a 48 km chain of limestone shoals between India and Sri Lanka, which the <em>Ramayana</em> says Rama's army of monkeys built. In 2002 satellite pictures spread online as NASA proof of an ancient bridge. NASA answered that the images “may well be ours, but their interpretation is certainly not ours”: orbital photos say nothing about a shoal's origin or age. A Science Channel clip revived the claim in 2017.", also: [["lost", "Lost worlds"]] },
+  { c: "Krishna's drowned Dwarka has been found", v: ["Ruins real; Krishna's city unproven", "part"], b: "The epic says the sea swallowed Dwaraka after Krishna died. In the 1980s S. R. Rao of India's National Institute of Oceanography led dives off Dwarka and Bet Dwarka that found stone structures and anchors, which later work dates by type to the historic period, not to the age of the epic. The 2001–02 claim of a 9,500-year-old city in the Gulf of Khambhat rested on sonar images and a dredged piece of wood, and archaeologists have not accepted it.", also: [["lost", "Lost worlds"]] },
+  { c: "“Vedic Mathematics” comes from the Vedas", v: ["Myth (20th century)", "myth"], b: "The book <em>Vedic Mathematics</em>, published in 1965 after its author Bharati Krishna Tirtha died, teaches sixteen short sutras for fast mental arithmetic. He said they came from an appendix of the <em>Atharvaveda</em>; no such text has ever been found, and the sutras appear in no Veda. The tricks work, but they are modern.", also: [] },
+  { c: "The Rigveda knew the speed of light", v: ["Real verse; chosen units", "part"], b: "Sayana's 14th-century commentary on Rigveda 1.50.4 quotes a traditional verse saluting the sun, which travels “2,202 yojanas in half a nimesha”. With some chosen values of the yojana and the nimesha the speed comes out close to light's; with others it does not. The verse is about the sun's own motion across the sky, from a commentary written some 2,500 years after the hymns.", also: [] },
+];
+function initVedic() {
+  $("vedic-chrono").innerHTML = chronoStrip(-3200, 2000, VEDIC_CHRONO, VEDIC_MARKS, "Hindu texts from the Rigveda to the Puranas, and the dates people attach to them");
+  $("vedic-text").innerHTML = VEDIC_TEXT.map(cardImg).join("");
+  $("vedic-claims").innerHTML = VEDIC_CLAIMS.map(cardImg).join("");
+  wireGo($("vedic-text")); wireGo($("vedic-claims"));
 }
 
 // ---------- africa & the pacific ----------
