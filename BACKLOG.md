@@ -26,3 +26,11 @@
 - [ ] New topic hubs/cards: Andes, Bronze Age Aegean, 19th-c. occult revival, fringe staples (Tartaria, Hollow Earth, MKUltra...)
 - [ ] Library texts: Popol Vuh, Corpus Hermeticum, Enuma Elish, Prose Edda, I Ching (PD translations only)
 - [ ] Timeline stops: Thera, Bronze Age Collapse, Dunhuang, Angkor, Great Zimbabwe/Timbuktu, Index (1559), Roswell (1947)
+- [ ] (2026-12-06 sweep: 0 mentions each) Prophecy hub: Nostradamus, St Malachy's popes (ties to the papal timeline), Baba Vanga, Sibylline Books, the Oracle at Delphi's vapours
+- [ ] (2026-12-06) Modern conspiracies, real vs not: MKUltra, Operation Northwoods, Tuskegee, Area 51, moon-landing hoax, Tartaria, Philadelphia Experiment, Bermuda Triangle, Tunguska (CONSP is all religion today)
+- [ ] (2026-12-06) Occult revival hub: Blavatsky/Theosophy, Golden Dawn, Crowley, Dee's Enochian, the Kybalion, Thule Society, Spear of Destiny, Rennes-le-Château, Hollow Earth/Agartha/Shambhala
+- [ ] (2026-12-06) Tibet, Japan and South-East Asia: Bardo Thodol, Shambhala, Shinto, Angkor, Taoist elixirs that poisoned emperors, the Shanhaijing "atlas of America" claim
+- [ ] (2026-12-06) Persia and Islam's hidden side: Persepolis, Sufis, jinn, the Seal and Testament of Solomon, Yazidis, Druze
+- [ ] (2026-12-06) Andes: Inca, Machu Picchu, Sacsayhuamán's fitted stones, quipu (Americas hub has none)
+- [ ] (2026-12-06) Living traditions and entheogens: Vodou, Santería, shamanism, ayahuasca, soma, cargo cults
+- [ ] (2026-12-06) OOPArts: the London Hammer, Coso artifact, Baghdad battery (check), Dropa stones
