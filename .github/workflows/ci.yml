@@ -33,7 +33,8 @@ jobs:
       - name: Build data (fails loudly on unresolved cross-references)
         run: python3 scripts/build_data.py
       - name: Build site
-        run: python3 scripts/build_site.py
+        # No browser in CI: build without the prerendered card pages (deploy-pages.sh renders them)
+        run: FK_SKIP_CARDS=1 python3 scripts/build_site.py
       - name: JS syntax check of the app's inline script
         run: |
           python3 - <<'PY'

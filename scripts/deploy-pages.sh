@@ -32,6 +32,7 @@ SITEMAP_BEFORE="$(mktemp -t forbidden-sitemap-before.XXXXXX)"
 node scripts/seo/notify-search-engines.mjs --snapshot "$SITEMAP_BEFORE" >/dev/null 2>&1 || { echo "WARN: could not snapshot the live sitemap - search engines will not be told what changed"; SITEMAP_BEFORE=""; }
 
 python3 scripts/build_data.py
+node scripts/prerender_cards.mjs
 python3 scripts/build_site.py
 
 if [[ "${1:-}" == "--dry-run" ]]; then

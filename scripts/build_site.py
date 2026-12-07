@@ -8,7 +8,9 @@
   section's preview image from site/og/ (made by build_og.py), which opens the app at /#<section>
 - dist/read/index.html, sitemap.xml, robots.txt, CNAME, .nojekyll, 404.html
 """
+import hashlib
 import html
+import os
 import json
 import pathlib
 import re
@@ -47,6 +49,18 @@ nav.pn { display: flex; justify-content: space-between; gap: 12px; margin-top: 2
 .books div { break-inside: avoid; margin-bottom: 14px; }
 .books b { display: block; }
 .books a { display: inline-block; min-width: 2.2em; }
+.cards { display: grid; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; display: grid; gap: 8px; }
+.card h4 { font-size: 19px; font-weight: 600; margin: 0; }
+.card p, .card ul { margin: 0; }
+h2 { font: 400 24px "IM Fell English SC", Georgia, serif; margin: 30px 0 12px; }
+.pill { justify-self: start; font: 12px system-ui, sans-serif; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); }
+.v-myth { color: #dc2626; border-color: #dc2626; } .v-part { color: #d97706; border-color: #d97706; } .v-true { color: #16a34a; border-color: #16a34a; }
+.fig { margin: 0; display: grid; gap: 6px; } .fig img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 6px; }
+.fig figcaption, .also, .ev { font: 12px/1.4 system-ui, sans-serif; color: var(--muted); }
+.also a { margin-left: 8px; } .also .al { font-weight: 600; }
+.open { display: inline-block; margin: 4px 0 8px; padding: 8px 14px; border: 1px solid var(--gold); border-radius: 999px; font: 500 14px system-ui, sans-serif; text-decoration: none; }
+.more { font: 14px system-ui, sans-serif; } .more a { display: inline-block; margin: 0 12px 6px 0; }
 footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font: 12px system-ui, sans-serif; }
 """
 # A red eye with a gold iris on the night background, inline so there is no favicon request to 404
@@ -101,6 +115,17 @@ def main():
     # One share link per section: its own preview, then straight into the app (keeping any #card after it)
     block = app[app.index("const VIEW_INFO = {"):]
     info = {k: json.loads(v) for k, v in re.findall(r'^  (\w+): (\[.*\]),$', block[:block.index("\n};")], re.M)}
+    cards_file = SITE / "cards.json"
+    if not cards_file.exists():
+        if os.environ.get("FK_SKIP_CARDS") != "1":
+            sys.exit("site/cards.json is missing - run: node scripts/prerender_cards.mjs (or FK_SKIP_CARDS=1 to build without card pages)")
+        cards = {}
+    else:
+        cj = json.loads(cards_file.read_text())
+        if cj["app"] != hashlib.sha256((SITE / "index.html").read_bytes()).hexdigest():
+            sys.exit("site/cards.json is older than site/index.html - run: node scripts/prerender_cards.mjs")
+        cards = cj["sections"]
+    card_urls = []
     shares = 0
     for key, (name, blurb, *_) in info.items():
         if key == "home":
@@ -110,6 +135,32 @@ def main():
         go = f"/#{key}"
         page = DIST / key / "index.html"
         page.parent.mkdir(parents=True, exist_ok=True)
+        if key in cards:
+            sec = cards[key]
+            parts, open_ = [], False
+            for b in sec["blocks"]:
+                if "h" in b:
+                    if open_:
+                        parts.append("</div>")
+                    parts.append(f'<h2>{html.escape(b["h"])}</h2><div class="cards">'); open_ = True
+                else:
+                    if not open_:
+                        parts.append('<div class="cards">'); open_ = True
+                    parts.append(f'<article class="card" id="{html.escape(b["id"])}">{b["html"]}</article>')
+            if open_:
+                parts.append("</div>")
+            n = sum(1 for b in sec["blocks"] if "id" in b)
+            more = "".join(f'<a href="/{k}/">{html.escape(info[k][0])}</a>' for k in cards if k != key)
+            body = (f'<script>if (location.hash.length > 1) location.replace("{go}/" + location.hash.slice(1))</script>'
+                    f'<main><header><a class="mark" href="/">Forbidden <span>Knowledge</span></a><a href="{go}">Interactive version</a></header>'
+                    f'<h1>{html.escape(name)}</h1><p class="sub">{n} claims, each with a verdict checked against the sources.</p>'
+                    f'<p>{sec["lede"]}</p><a class="open" href="{go}">Open {html.escape(name)} in the interactive site</a>'
+                    f'{"".join(parts)}<h2>More from Forbidden Knowledge</h2><p class="more">{more}</p>{FOOTER}</main>')
+            page.write_text(doc(f"{name} · Forbidden Knowledge", blurb + ".", f"{BASE}/{key}/", body,
+                                FONTS + f"<style>{PAGE_CSS}</style>", og=key))
+            card_urls.append(f"{BASE}/{key}/")
+            shares += 1
+            continue
         page.write_text(doc(f"{name} · Forbidden Knowledge", blurb + ".", f"{BASE}/{key}/",
                             f'<script>location.replace("{go}" + (location.hash ? "/" + location.hash.slice(1) : ""))</script>'
                             f'<p><a href="{go}">{html.escape(name)} on Forbidden Knowledge</a></p>',
@@ -140,7 +191,7 @@ def main():
         _, c2, v2 = loc[i + span]
         return f"{books[b][1]} {c}:{v}–{v2 if c2 == c else f'{c2}:{v2}'}"
 
-    urls = [BASE + "/", BASE + "/read/"]
+    urls = [BASE + "/", BASE + "/read/"] + card_urls
     chapters = [(b, c) for b, (_, _, counts) in enumerate(books) for c in range(1, len(counts) + 1)]
     i = 0
     for k, (b, c) in enumerate(chapters):
@@ -187,8 +238,10 @@ def main():
     key = json.loads((ROOT / "scripts/seo/notify-search-engines.config.json").read_text())["indexNowKey"]
     (DIST / f"{key}.txt").write_text(key)
     (DIST / ".nojekyll").write_text("")
-    if len(urls) != 1189 + 2:
-        sys.exit(f"expected 1,191 sitemap URLs, built {len(urls)}")
+    if len(urls) != 1189 + 2 + len(card_urls):
+        sys.exit(f"expected {1191 + len(card_urls)} sitemap URLs, built {len(urls)}")
+    if cards and len(card_urls) < 20:
+        sys.exit(f"only {len(card_urls)} card pages")
     total = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())
     print(f"dist/: {len(urls)} URLs in the sitemap, {total / 1e6:.1f} MB")
 

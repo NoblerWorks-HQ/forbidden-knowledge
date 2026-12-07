@@ -1,3 +1,4 @@
 site/data/
 __pycache__/
 dist/
+site/cards.json
