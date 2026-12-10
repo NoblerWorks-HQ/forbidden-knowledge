@@ -1,0 +1,118 @@
+# Forbidden Knowledge
+
+> Lost civilizations, secret societies, banned books and Bible codes, every claim checked against the sources: a 23,000-year scroll-through timeline, Giza theories, giants, alchemy, Gnostics, Templars, Rosicrucians, Freemasons and the Illuminati, the Book of Enoch, banned books and undeciphered scripts, the Quran and the Book of Mormon beside the KJV, interactive games, and an honest test of Bible codes.
+
+## Key facts
+
+- What is it? A free, open-source site: Lost civilizations, secret societies, banned books and Bible codes, every claim checked against the sources: a 23,000-year scroll-through timeline, Giza theories, giants, alchemy, Gnostics, Templars, Rosicrucians, Freemasons and the Illuminati, the Book of Enoch, banned books and undeciphered scripts, the Quran and the Book of Mormon beside the KJV, interactive games, and an honest test of Bible codes.
+- How are claims handled? Each card carries a verdict checked against the sources (856 claims on the 30 topic pages below). Bible-code (ELS) results always show chance baselines and are never presented as meaningful.
+- What text and data does it use? The King James Version (public domain), all 66 books and 1,189 chapters; cross-references from OpenBible.info (CC BY).
+- Is it free? Yes, no account and no payments. Source: https://github.com/NoblerWorks-HQ/forbidden-knowledge
+- Who makes it? Nobler Works (https://noblerworks.com).
+
+## Pages
+
+- [Forbidden Knowledge](https://forbidden.noblerworks.com/): the interactive site - timeline, quizzes, maps, charts, readers and the Bible-code test.
+- [Read the King James Bible with cross-references](https://forbidden.noblerworks.com/read/): every chapter, each verse with its strongest cross-references.
+
+## Topics
+
+- [Lost Worlds](https://forbidden.noblerworks.com/lost/): Atlantis, Giza, claimed vs. dated ages, a world mysteries map and giants: each with a verdict (58 claims).
+- [Ancient Egypt](https://forbidden.noblerworks.com/egypt/): The gods, a hieroglyph cartouche writer, the Book of the Dead's 42 denials and what is under Giza (43 claims).
+- [Phoenicians](https://forbidden.noblerworks.com/phoenicia/): The alphabet traced into Hebrew, Greek and Latin, a Phoenician name writer, Carthage and Tyre (12 claims).
+- [Mesopotamia](https://forbidden.noblerworks.com/mesopotamia/): Sumer, Babylon and Assyria: the first writing, the first flood story, the Tower of Babel and the Anunnaki (12 claims).
+- [India & China](https://forbidden.noblerworks.com/east/): Indus Valley, vimanas, Ashoka's Nine Unknown, Qin's mercury tomb, Chinese pyramids, I Ching and Yonaguni (12 claims).
+- [Vedas & Epics](https://forbidden.noblerworks.com/vedic/): Brahmastra, Oppenheimer's Gita line, Kakudmi's time slip, the 4.32-billion-year day and the flying city of Saubha (21 claims).
+- [Tibet, Japan & Angkor](https://forbidden.noblerworks.com/asia/): The Tibetan Book of the Dead, a fake lama, tummo heat, the god-emperor, Ise, Jesus's grave in Japan, Angkor and elixirs that killed emperors (13 claims).
+- [Persia & Islam](https://forbidden.noblerworks.com/persia/): Persepolis, the Cyrus Cylinder, the Magi, jinn, Aladdin's Paris birth, Solomon's ring, the Assassins, Yazidis, Druze and Mandaeans (11 claims).
+- [The Andes](https://forbidden.noblerworks.com/andes/): Caral, Chavín, the Paracas skulls, Sacsayhuamán, Machu Picchu, quipu, Llullaillaco, El Dorado and Atahualpa's ransom (10 claims).
+- [The Occult Revival](https://forbidden.noblerworks.com/occult/): The Fox sisters, Ouija, Houdini, Cottingley, Blavatsky, Crowley, Thule, Vril, the Spear of Destiny, the hollow Earth and Rennes-le-Château (15 claims).
+- [Spirits & Sacred Plants](https://forbidden.noblerworks.com/living/): Vodou, zombie powder, Santería, soma, ayahuasca, peyote, shamans, cargo cults and the magic mushroom (11 claims).
+- [Africa & Pacific](https://forbidden.noblerworks.com/africa/): Sudan's pyramids, Ethiopia's Ark, Great Zimbabwe, Timbuktu, Easter Island, Nan Madol, Gunung Padang and Malta (11 claims).
+- [Banned & Undeciphered](https://forbidden.noblerworks.com/banned/): Voynich, Library of Alexandria, the Index of Banned Books, Codex Gigas, Piri Reis, Linear A, Tarot and grimoires (14 claims).
+- [Mystery Cults](https://forbidden.noblerworks.com/cults/): Eleusis, Orpheus, Pythagoras, the Oracle of Delphi, Zoroaster, the Magi and Mithras (14 claims).
+- [Kabbalah](https://forbidden.noblerworks.com/kabbalah/): The Tree of Life, the Zohar, God's 72 names and gematria, from Safed to the red string (11 claims).
+- [The Olmec](https://forbidden.noblerworks.com/olmec/): Colossal stone heads, the oldest writing in the Americas, the first rubber, and the “mother culture” argument (11 claims).
+- [The Maya](https://forbidden.noblerworks.com/maya/): The Long Count calendar and 2012, the script that was read, the collapse that wasn't, and the cities under the jungle (13 claims).
+- [The Americas](https://forbidden.noblerworks.com/americas/): Nazca, Teotihuacan's mercury, the Aztecs, the mound builders, and who reached America first (10 claims).
+- [Celts & Norse](https://forbidden.noblerworks.com/north/): Stonehenge, the Druids, Odin on the tree, the runes, and the Vikings' missing horns (12 claims).
+- [Dante's Afterlife](https://forbidden.noblerworks.com/dante/): Hell's nine circles, a Circle-of-Hell sorter, Purgatory, Heaven, and how much of “Hell” is Dante's (14 claims).
+- [UFOs & UAP](https://forbidden.noblerworks.com/ufo/): Roswell, the Navy's Tic Tac, Tehran, Rendlesham and Congress: what is explained, what is disputed, what is still open (20 claims).
+- [Ancient Aliens](https://forbidden.noblerworks.com/aliens/): Pakal's “astronaut”, Baalbek, the Dogon, Ezekiel's wheel, Roswell: every claim checked (12 claims).
+- [Secret Traditions](https://forbidden.noblerworks.com/traditions/): Alchemists, Gnostics, Templars, Rosicrucians, Masons and the Illuminati, and what really links them (87 claims).
+- [Prophets & Oracles](https://forbidden.noblerworks.com/prophecy/): Delphi, the Sibylline Books, Nostradamus, St Malachy's popes, Baba Vanga and Mother Shipton: what was said and when it was written (14 claims).
+- [Conspiracies](https://forbidden.noblerworks.com/conspiracies/): MKUltra, Northwoods and Tuskegee beside the moon hoax and Tartaria, the Illuminati, the Protocols and two thousand years of antichrists (36 claims).
+- [Religions](https://forbidden.noblerworks.com/religions/): How the world believes, with the Quran and the Book of Mormon beside the Bible (15 claims).
+- [Philosophy](https://forbidden.noblerworks.com/philosophy/): Pascal's wager, the great arguments, and quotes nobody actually said (17 claims).
+- [Beyond the Canon](https://forbidden.noblerworks.com/canon/): Enoch, Thomas, Mary and the books left out of the Bible (22 claims).
+- [History](https://forbidden.noblerworks.com/history/): Popes, relics, orders and the legends around them (293 claims).
+- [Theories](https://forbidden.noblerworks.com/theories/): Scholars' theories about who wrote what, tested on the text (12 claims).
+
+## Bible books (King James Version)
+
+- [Genesis](https://forbidden.noblerworks.com/read/genesis/1.html): 50 chapters
+- [Exodus](https://forbidden.noblerworks.com/read/exodus/1.html): 40 chapters
+- [Leviticus](https://forbidden.noblerworks.com/read/leviticus/1.html): 27 chapters
+- [Numbers](https://forbidden.noblerworks.com/read/numbers/1.html): 36 chapters
+- [Deuteronomy](https://forbidden.noblerworks.com/read/deuteronomy/1.html): 34 chapters
+- [Joshua](https://forbidden.noblerworks.com/read/joshua/1.html): 24 chapters
+- [Judges](https://forbidden.noblerworks.com/read/judges/1.html): 21 chapters
+- [Ruth](https://forbidden.noblerworks.com/read/ruth/1.html): 4 chapters
+- [1 Samuel](https://forbidden.noblerworks.com/read/1-samuel/1.html): 31 chapters
+- [2 Samuel](https://forbidden.noblerworks.com/read/2-samuel/1.html): 24 chapters
+- [1 Kings](https://forbidden.noblerworks.com/read/1-kings/1.html): 22 chapters
+- [2 Kings](https://forbidden.noblerworks.com/read/2-kings/1.html): 25 chapters
+- [1 Chronicles](https://forbidden.noblerworks.com/read/1-chronicles/1.html): 29 chapters
+- [2 Chronicles](https://forbidden.noblerworks.com/read/2-chronicles/1.html): 36 chapters
+- [Ezra](https://forbidden.noblerworks.com/read/ezra/1.html): 10 chapters
+- [Nehemiah](https://forbidden.noblerworks.com/read/nehemiah/1.html): 13 chapters
+- [Esther](https://forbidden.noblerworks.com/read/esther/1.html): 10 chapters
+- [Job](https://forbidden.noblerworks.com/read/job/1.html): 42 chapters
+- [Psalms](https://forbidden.noblerworks.com/read/psalms/1.html): 150 chapters
+- [Proverbs](https://forbidden.noblerworks.com/read/proverbs/1.html): 31 chapters
+- [Ecclesiastes](https://forbidden.noblerworks.com/read/ecclesiastes/1.html): 12 chapters
+- [Song of Solomon](https://forbidden.noblerworks.com/read/song-of-solomon/1.html): 8 chapters
+- [Isaiah](https://forbidden.noblerworks.com/read/isaiah/1.html): 66 chapters
+- [Jeremiah](https://forbidden.noblerworks.com/read/jeremiah/1.html): 52 chapters
+- [Lamentations](https://forbidden.noblerworks.com/read/lamentations/1.html): 5 chapters
+- [Ezekiel](https://forbidden.noblerworks.com/read/ezekiel/1.html): 48 chapters
+- [Daniel](https://forbidden.noblerworks.com/read/daniel/1.html): 12 chapters
+- [Hosea](https://forbidden.noblerworks.com/read/hosea/1.html): 14 chapters
+- [Joel](https://forbidden.noblerworks.com/read/joel/1.html): 3 chapters
+- [Amos](https://forbidden.noblerworks.com/read/amos/1.html): 9 chapters
+- [Obadiah](https://forbidden.noblerworks.com/read/obadiah/1.html): 1 chapter
+- [Jonah](https://forbidden.noblerworks.com/read/jonah/1.html): 4 chapters
+- [Micah](https://forbidden.noblerworks.com/read/micah/1.html): 7 chapters
+- [Nahum](https://forbidden.noblerworks.com/read/nahum/1.html): 3 chapters
+- [Habakkuk](https://forbidden.noblerworks.com/read/habakkuk/1.html): 3 chapters
+- [Zephaniah](https://forbidden.noblerworks.com/read/zephaniah/1.html): 3 chapters
+- [Haggai](https://forbidden.noblerworks.com/read/haggai/1.html): 2 chapters
+- [Zechariah](https://forbidden.noblerworks.com/read/zechariah/1.html): 14 chapters
+- [Malachi](https://forbidden.noblerworks.com/read/malachi/1.html): 4 chapters
+- [Matthew](https://forbidden.noblerworks.com/read/matthew/1.html): 28 chapters
+- [Mark](https://forbidden.noblerworks.com/read/mark/1.html): 16 chapters
+- [Luke](https://forbidden.noblerworks.com/read/luke/1.html): 24 chapters
+- [John](https://forbidden.noblerworks.com/read/john/1.html): 21 chapters
+- [Acts](https://forbidden.noblerworks.com/read/acts/1.html): 28 chapters
+- [Romans](https://forbidden.noblerworks.com/read/romans/1.html): 16 chapters
+- [1 Corinthians](https://forbidden.noblerworks.com/read/1-corinthians/1.html): 16 chapters
+- [2 Corinthians](https://forbidden.noblerworks.com/read/2-corinthians/1.html): 13 chapters
+- [Galatians](https://forbidden.noblerworks.com/read/galatians/1.html): 6 chapters
+- [Ephesians](https://forbidden.noblerworks.com/read/ephesians/1.html): 6 chapters
+- [Philippians](https://forbidden.noblerworks.com/read/philippians/1.html): 4 chapters
+- [Colossians](https://forbidden.noblerworks.com/read/colossians/1.html): 4 chapters
+- [1 Thessalonians](https://forbidden.noblerworks.com/read/1-thessalonians/1.html): 5 chapters
+- [2 Thessalonians](https://forbidden.noblerworks.com/read/2-thessalonians/1.html): 3 chapters
+- [1 Timothy](https://forbidden.noblerworks.com/read/1-timothy/1.html): 6 chapters
+- [2 Timothy](https://forbidden.noblerworks.com/read/2-timothy/1.html): 4 chapters
+- [Titus](https://forbidden.noblerworks.com/read/titus/1.html): 3 chapters
+- [Philemon](https://forbidden.noblerworks.com/read/philemon/1.html): 1 chapter
+- [Hebrews](https://forbidden.noblerworks.com/read/hebrews/1.html): 13 chapters
+- [James](https://forbidden.noblerworks.com/read/james/1.html): 5 chapters
+- [1 Peter](https://forbidden.noblerworks.com/read/1-peter/1.html): 5 chapters
+- [2 Peter](https://forbidden.noblerworks.com/read/2-peter/1.html): 3 chapters
+- [1 John](https://forbidden.noblerworks.com/read/1-john/1.html): 5 chapters
+- [2 John](https://forbidden.noblerworks.com/read/2-john/1.html): 1 chapter
+- [3 John](https://forbidden.noblerworks.com/read/3-john/1.html): 1 chapter
+- [Jude](https://forbidden.noblerworks.com/read/jude/1.html): 1 chapter
+- [Revelation](https://forbidden.noblerworks.com/read/revelation/1.html): 22 chapters
