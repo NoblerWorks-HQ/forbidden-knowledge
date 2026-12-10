@@ -7,6 +7,8 @@
 - dist/<section>/index.html: a share link per section (forbidden.noblerworks.com/dante/) carrying that
   section's preview image from site/og/ (made by build_og.py), which opens the app at /#<section>
 - dist/read/index.html, sitemap.xml, robots.txt, CNAME, .nojekyll, 404.html
+- dist/llms.txt: the plain-text summary AI assistants read, generated from the same section info, card
+  pages and book list as the pages and the sitemap (never hand-kept; every link must be a sitemap URL)
 """
 import hashlib
 import html
@@ -92,6 +94,36 @@ def doc(title, desc, canonical, body, extra_head="", og="home"):
             f'<meta name="twitter:image" content="{img}">{ICON}{extra_head}</head><body>{body}</body></html>')
 
 
+def llms_txt(hubs, books, sitemap_urls):
+    """/llms.txt (llmstxt.org shape), engineering-standards search-indexing rule 8. Facts only, each
+    already on a page; links only to pages in the sitemap, so it cannot point at a page we do not serve."""
+    lines = [
+        "# Forbidden Knowledge", "", f"> {DESC}", "",
+        "## Key facts", "",
+        f"- What is it? A free, open-source site: {DESC}",
+        "- How are claims handled? Each card carries a verdict checked against the sources"
+        + (f" ({sum(n for *_, n in hubs):,} claims on the {len(hubs)} topic pages below)" if hubs else "")
+        + ". Bible-code (ELS) results always show chance baselines and are never presented as meaningful.",
+        f"- What text and data does it use? The King James Version (public domain), all {len(books)} books and "
+        f"{sum(len(c) for *_, c in books):,} chapters; cross-references from OpenBible.info (CC BY).",
+        "- Is it free? Yes, no account and no payments. Source: https://github.com/NoblerWorks-HQ/forbidden-knowledge",
+        "- Who makes it? Nobler Works (https://noblerworks.com).", "",
+        "## Pages", "",
+        f"- [Forbidden Knowledge]({BASE}/): the interactive site - timeline, quizzes, maps, charts, readers and the Bible-code test.",
+        f"- [Read the King James Bible with cross-references]({BASE}/read/): every chapter, each verse with its strongest cross-references.",
+        "",
+    ]
+    if hubs:
+        lines += ["## Topics", ""] + [f"- [{name}]({BASE}/{key}/): {blurb} ({n} claims)." for key, name, blurb, n in hubs] + [""]
+    lines += ["## Bible books (King James Version)", ""]
+    lines += [f"- [{name}]({BASE}/read/{slug(name)}/1.html): {len(counts)} chapter{'s' if len(counts) != 1 else ''}" for _, name, counts in books] + [""]
+    out = "\n".join(lines)
+    stray = set(re.findall(r"\]\((https://[^)]+)\)", out)) - set(sitemap_urls)
+    if stray:
+        sys.exit(f"llms.txt links pages not in the sitemap: {sorted(stray)[:5]}")
+    return out
+
+
 def main():
     data = SITE / "data"
     if not (data / "bible.json").exists():
@@ -126,6 +158,7 @@ def main():
             sys.exit("site/cards.json is older than site/index.html - run: node scripts/prerender_cards.mjs")
         cards = cj["sections"]
     card_urls = []
+    hubs = []  # (key, name, blurb, claims) for each indexed card page, for llms.txt
     shares = 0
     for key, (name, blurb, *_) in info.items():
         if key == "home":
@@ -159,6 +192,7 @@ def main():
             page.write_text(doc(f"{name} · Forbidden Knowledge", blurb + ".", f"{BASE}/{key}/", body,
                                 FONTS + f"<style>{PAGE_CSS}</style>", og=key))
             card_urls.append(f"{BASE}/{key}/")
+            hubs.append((key, name, blurb, n))
             shares += 1
             continue
         page.write_text(doc(f"{name} · Forbidden Knowledge", blurb + ".", f"{BASE}/{key}/",
@@ -232,6 +266,7 @@ def main():
                                        f"<style>{PAGE_CSS}</style>"))
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    (DIST / "llms.txt").write_text(llms_txt(hubs, books, urls))
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     (DIST / "CNAME").write_text(HOST + "\n")
     # IndexNow key (public by design): the deploy pings Bing & co. through scripts/seo/notify-search-engines.mjs
