@@ -12,3 +12,4 @@ Nobler Works open-source demo, branded "Forbidden Knowledge" since 2026-11-01: l
 - Myth and canon cards are factual claims: verify against the text (or a cited source) before adding; evidence counts are computed live.
 - Public site: `scripts/deploy-pages.sh` -> gh-pages -> forbidden.noblerworks.com (Route 53 CNAME in NW, since 2026-11-02); each publish writes one `deploy-status` ledger row (verified = live index.html matches dist/). The old versegraph. record is deleted.
 - CI: `.github/workflows/ci.yml` on free Actions (public repo) builds data + site and checks the inline JS; it never deploys.
+- **Analytics + cookie banner**: `site/site-analytics.js` is a byte-identical copy of `engineering-standards/scripts/templates/site-analytics.js` (edit there, copy to all seven content sites). Nothing loads from Google before Accept; it does nothing off our own domain. `build_site.py` adds the tag to every page.

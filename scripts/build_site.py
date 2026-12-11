@@ -70,6 +70,7 @@ ICON = ('<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3
         '%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230d1220%27/%3E%3Cpath d=%27M4 16q12-12 24 0q-12 12-24 0z%27 '
         'fill=%27none%27 stroke=%27%23e0664c%27 stroke-width=%272.4%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274.2%27 fill=%27%23d9b45a%27/%3E%3C/svg%3E">')
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Literata:opsz@7..72&display=swap">'
+ANALYTICS = '<script defer src="/site-analytics.js"></script>'
 FOOTER = ('<footer>Text: King James Version (public domain). Cross-references from '
           '<a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> (CC BY). '
           'Built by <a href="https://noblerworks.com">Nobler Works</a>. '
@@ -91,7 +92,7 @@ def doc(title, desc, canonical, body, extra_head="", og="home"):
             f'<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             f'<meta property="og:image:alt" content="{html.escape(title)}"><meta name="twitter:card" content="summary_large_image">'
             f'<meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}">'
-            f'<meta name="twitter:image" content="{img}">{ICON}{extra_head}</head><body>{body}</body></html>')
+            f'<meta name="twitter:image" content="{img}">{ICON}{extra_head}{ANALYTICS}</head><body>{body}</body></html>')
 
 
 def llms_txt(hubs, books, sitemap_urls):
@@ -135,6 +136,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     shutil.copytree(data, DIST / "data")
+    shutil.copy2(SITE / "site-analytics.js", DIST / "site-analytics.js")  # opt-in analytics + cookie banner
     shutil.copytree(SITE / "img", DIST / "img")  # public-domain images, credited in the page
     shutil.copytree(SITE / "og", DIST / "og")  # social previews, from build_og.py
 
