@@ -30,6 +30,8 @@ jobs:
           path: ~/.cache/forbidden-knowledge
           key: sources-${{ hashFiles('scripts/build_*.py') }}
           restore-keys: sources-
+      - name: Tests (pytest with the coverage floor, node --test for the Code Breaker)
+        run: bash scripts/test.sh
       - name: Build data (fails loudly on unresolved cross-references)
         run: python3 scripts/build_data.py
       - name: Build site

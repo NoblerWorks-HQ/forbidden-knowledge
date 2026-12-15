@@ -1,0 +1,16 @@
+# Test and coverage settings only: the site has no Python package. The build scripts run as plain scripts
+# (python3 scripts/build_data.py); tests/ imports them by name. Run everything with scripts/test.sh.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.coverage.run]
+source = ["scripts"]
+branch = true
+
+[tool.coverage.report]
+# Floor = measured coverage on 2026-12-14 (statements + branches). Raise it when coverage rises; never lower it.
+fail_under = 99.00
+precision = 2
+show_missing = true
+skip_covered = false

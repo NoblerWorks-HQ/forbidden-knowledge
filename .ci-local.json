@@ -2,6 +2,7 @@
   "_comment": "Mirrors .github/workflows/ci.yml (data build, site build without prerendered cards, inline-JS syntax check); the gate stands down when the last push-triggered CI run on main is green. (2026-12-14: the ship train gates only through this hook; this repo had none.)",
   "skip": ["typecheck","lint","test","build","audit"],
   "extraSteps": [
+    { "label": "tests + coverage floor", "cmd": "bash scripts/test.sh", "mode": "block", "inputs": ["scripts", "tests", "site/index.html", "pyproject.toml", "requirements-test.txt"] },
     { "label": "build data", "cmd": "python3 scripts/build_data.py", "mode": "block", "inputs": ["."], "timeoutMin": 20 },
     { "label": "build site", "cmd": "FK_SKIP_CARDS=1 python3 scripts/build_site.py", "mode": "block", "inputs": ["."] },
     { "label": "inline JS syntax", "cmd": "python3 -c \"import pathlib,re; m=re.findall(r'<script>(.*?)</script>', pathlib.Path('site/index.html').read_text(), re.S); assert m, 'no inline script'; pathlib.Path('.fk-app.js').write_text(chr(10).join(m))\" && node --check .fk-app.js; rc=$?; rm -f .fk-app.js; exit $rc", "mode": "block", "inputs": ["."] }
