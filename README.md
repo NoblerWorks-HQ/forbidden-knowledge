@@ -43,7 +43,7 @@ King James Bible, the Quran and the Book of Mormon aligned against the KJV, and 
 - **Code Breaker** - equidistant letter sequence search run on the KJV, *Moby Dick* and the
   KJV's letters shuffled, each next to the count expected from letter frequencies alone.
 
-One static page (`site/index.html`), no build step, no backend.
+One static page (`site/index.html`) and no backend. The data files and the public site are built by scripts (below); the page itself needs no compile step.
 
 ## Build the data
 
@@ -57,6 +57,11 @@ python3 -m http.server -d site  # then open http://localhost:8000
 `scripts/deploy-pages.sh` rebuilds the data, builds `dist/` (the app plus one indexable page per
 chapter, sitemap, CNAME) and commits it to the `gh-pages` branch, which GitHub Pages serves at
 https://forbidden.noblerworks.com. `--dry-run` builds without pushing.
+
+After a deploy, `scripts/seo/notify-search-engines.mjs` pings IndexNow and Search Console.
+Its config holds a Google project number, workload identity pool and service-account email.
+These are identifiers, not credentials: the pool trusts only Nobler Works' own AWS account,
+and only named roles in that account may act as the service account (checked 2026-12-19).
 
 ## Sources and licenses
 
