@@ -65,7 +65,7 @@ def build_bom(fetch):
         for m in re.finditer(r"(?:^|(?<=\s))(\d+):(\d+) ", para):
             if int(m.group(1)) == ch and int(m.group(2)) == len(cur) + 1:
                 if cur and pos:
-                    cur[-1] += " " + para[pos:m.start()].strip()
+                    cur[-1] = (cur[-1] + " " + para[pos:m.start()]).strip()
                 elif pos == 0 and m.start() > 0 and cur:
                     cur[-1] += " " + para[:m.start()].strip()
                 cur.append("")

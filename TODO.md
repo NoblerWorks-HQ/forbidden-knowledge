@@ -5,7 +5,7 @@ Working task list for **forbidden-knowledge**. Read this at the start of a work 
 ---
 
 ## Tests (2026-12-14)
-- [ ] 2026-12-14 Bug from the new suite: `scripts/build_world.py:68` leaves a leading space on every Book of Mormon verse but the last when verses share a paragraph (`' I, Nephi...'`); fix and un-skip `tests/test_build_world.py::test_build_bom_verses_sharing_a_paragraph_have_no_leading_space`.
+- [x] 2026-12-14 Bug from the new suite: `scripts/build_world.py:68` leaves a leading space on every Book of Mormon verse but the last when verses share a paragraph (`' I, Nephi...'`). ✅ 2026-12-20 fixed (strip on join), test un-skipped; live data refreshes on next deploy-pages.sh
 - [x] 2026-12-14 `scripts/prerender_cards.mjs` has no tests (needs Chromium + built site/data); covered only by deploy-pages.sh runs. ✅ 2026-12-15 tests/prerender_cards.test.mjs: missing-data guard + real Chromium render in a scratch tree (skips without data/playwright)
 
 ## Search (2026-12-06)

@@ -81,8 +81,6 @@ def test_build_bom_reads_books_chapters_and_shared_paragraphs(fake_fetch):
     assert len(dict(books)["Alma"]) == 65
 
 
-@pytest.mark.skip(reason="BUG scripts/build_world.py:68: when several verses share one paragraph, every verse "
-                         "but the last keeps a leading space ('1:1 a 1:2 b' -> [' a', 'b']); the data ships ' I, Nephi...'")
 def test_build_bom_verses_sharing_a_paragraph_have_no_leading_space(fake_fetch):
     books = bw.build_bom(fake_fetch({"world/bom.txt": bom_text()}))
     assert books[0][1][0][0] == "I, Nephi, having been born."
