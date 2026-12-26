@@ -2,13 +2,14 @@
 """Build the public site in dist/ from site/ and site/data/ (run build_data.py first).
 
 - dist/index.html: the app, wrapped in a full HTML document (the artifact host adds this wrapper itself)
-- dist/read/<book>/<chapter>.html: one indexable page per chapter (1,189), each verse with its
-  strongest cross-references linking to other chapter pages
+- dist/read/<book>/<chapter>.html: one page per chapter (1,189), each verse with its strongest
+  cross-references linking to other chapter pages. noindex and out of the sitemap since 2026-12-26: the
+  KJV text is on thousands of sites, and it was 97% of our sitemap when Google dropped the whole site
 - dist/<section>/index.html: a share link per section (forbidden.noblerworks.com/dante/) carrying that
   section's preview image from site/og/ (made by build_og.py), which opens the app at /#<section>
 - dist/read/index.html, sitemap.xml, robots.txt, CNAME, .nojekyll, 404.html
-- dist/llms.txt: the plain-text summary AI assistants read, generated from the same section info, card
-  pages and book list as the pages and the sitemap (never hand-kept; every link must be a sitemap URL)
+- dist/llms.txt: the plain-text summary AI assistants read, generated from the same section info and
+  card pages as the pages and the sitemap (never hand-kept; every link must be a sitemap URL)
 """
 import hashlib
 import html
@@ -28,6 +29,7 @@ DESC = ("Lost civilizations, secret societies, banned books and Bible codes, eve
         "banned books and undeciphered scripts, the Quran and the Book of Mormon beside the KJV, interactive games, and an honest test of Bible codes.")
 XREFS_PER_VERSE = 3
 MIN_VOTES = 5
+TOPIC_MARK = "<!-- topic-pages: build_site.py puts plain links to the card pages here -->"
 
 PAGE_CSS = """
 :root { --bg:#fafafa; --surface:#fff; --ink:#0a0a0a; --muted:#6b6b6b; --rule:#e5e5e5; --rubric:#c2410c; --gold:#f97316; }
@@ -61,6 +63,7 @@ h2 { font: 400 24px "IM Fell English SC", Georgia, serif; margin: 30px 0 12px; }
 .fig { margin: 0; display: grid; gap: 6px; } .fig img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 6px; }
 .fig figcaption, .also, .ev { font: 12px/1.4 system-ui, sans-serif; color: var(--muted); }
 .also a { margin-left: 8px; } .also .al { font-weight: 600; }
+.srcs { font: 12px/1.5 system-ui, sans-serif; color: var(--muted); overflow-wrap: anywhere; } .srcs a { margin-left: 6px; }
 .open { display: inline-block; margin: 4px 0 8px; padding: 8px 14px; border: 1px solid var(--gold); border-radius: 999px; font: 500 14px system-ui, sans-serif; text-decoration: none; }
 .more { font: 14px system-ui, sans-serif; } .more a { display: inline-block; margin: 0 12px 6px 0; }
 footer { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font: 12px system-ui, sans-serif; }
@@ -116,8 +119,6 @@ def llms_txt(hubs, books, sitemap_urls):
     ]
     if hubs:
         lines += ["## Topics", ""] + [f"- [{name}]({BASE}/{key}/): {blurb} ({n} claims)." for key, name, blurb, n in hubs] + [""]
-    lines += ["## Bible books (King James Version)", ""]
-    lines += [f"- [{name}]({BASE}/read/{slug(name)}/1.html): {len(counts)} chapter{'s' if len(counts) != 1 else ''}" for _, name, counts in books] + [""]
     out = "\n".join(lines)
     stray = set(re.findall(r"\]\((https://[^)]+)\)", out)) - set(sitemap_urls)
     if stray:
@@ -144,7 +145,6 @@ def main():
     app = (SITE / "index.html").read_text()
     app = re.sub(r'<meta charset="utf-8">\s*|<title>.*?</title>\s*|<meta name="claude:viewport-fit-sides"[^>]*>\s*', "", app, count=3)
     # The artifact host's wrapper zeroes the body margin; do the same here.
-    (DIST / "index.html").write_text(doc("Forbidden Knowledge", DESC, BASE + "/", app, "<style>body{margin:0}</style>"))
 
     # One share link per section: its own preview, then straight into the app (keeping any #card after it)
     block = app[app.index("const VIEW_INFO = {"):]
@@ -205,6 +205,13 @@ def main():
     if shares < 25:
         sys.exit(f"only {shares} section share links")
 
+    # The app's own menus are #hash links, which crawlers do not follow: give the home page real links to the card pages
+    if app.count(TOPIC_MARK) != 1:
+        sys.exit("site/index.html needs exactly one topic-pages marker comment")
+    links = "".join(f'<a href="/{k}/">{html.escape(name)}</a>' for k, name, *_ in hubs)
+    app = app.replace(TOPIC_MARK, f'<nav class="topic-pages" aria-label="Topic pages"><h2>Read by topic</h2>{links}<a href="/read/">King James Bible</a></nav>' if hubs else "")
+    (DIST / "index.html").write_text(doc("Forbidden Knowledge", DESC, BASE + "/", app, "<style>body{margin:0}</style>"))
+
     # verse index -> (book, chapter, verse)
     loc = []
     for b, (_, _, counts) in enumerate(books):
@@ -252,8 +259,7 @@ def main():
                 f'<nav class="pn">{prev_l}{next_l}</nav>{FOOTER}</main>')
         page = DIST / "read" / slug(name) / f"{c}.html"
         page.parent.mkdir(parents=True, exist_ok=True)
-        page.write_text(doc(title, desc, canonical, body, FONTS + f"<style>{PAGE_CSS}</style>", og="read"))
-        urls.append(canonical)
+        page.write_text(doc(title, desc, canonical, body, '<meta name="robots" content="noindex, follow">' + FONTS + f"<style>{PAGE_CSS}</style>", og="read"))
 
     idx = "".join(f'<div><b>{html.escape(name)}</b>' + "".join(f'<a href="/read/{slug(name)}/{c}.html">{c}</a> ' for c in range(1, len(counts) + 1)) + "</div>"
                   for _, name, counts in books)
@@ -275,8 +281,8 @@ def main():
     key = json.loads((ROOT / "scripts/seo/notify-search-engines.config.json").read_text())["indexNowKey"]
     (DIST / f"{key}.txt").write_text(key)
     (DIST / ".nojekyll").write_text("")
-    if len(urls) != 1189 + 2 + len(card_urls):
-        sys.exit(f"expected {1191 + len(card_urls)} sitemap URLs, built {len(urls)}")
+    if len(chapters) != 1189:
+        sys.exit(f"expected 1189 chapter pages, built {len(chapters)}")
     if cards and len(card_urls) < 20:
         sys.exit(f"only {len(card_urls)} card pages")
     total = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())

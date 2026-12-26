@@ -13,7 +13,7 @@ SECTIONS = [f"sec{k}" for k in range(25)]
 def app_html(sections=SECTIONS):
     lines = ",\n".join(f'  {k}: ["Section {k}", "Blurb for {k}", "{k}"]' for k in sections)
     return ('<meta charset="utf-8">\n<title>Forbidden Knowledge</title>\n<meta name="claude:viewport-fit-sides" content="all">\n'
-            '<style>body{}</style><div id="app">App & co</div>\n<script>\nconst VIEW_INFO = {\n  home: ["Home", "Welcome"],\n'
+            '<style>body{}</style><div id="app">App & co</div>\n' + bs.TOPIC_MARK + '\n<script>\nconst VIEW_INFO = {\n  home: ["Home", "Welcome"],\n'
             f"{lines},\n}};\nconsole.log(1);\n</script>\n")
 
 
@@ -84,15 +84,16 @@ def test_main_without_cards(tmp_path, monkeypatch, capsys):
     last = (dist / "read" / "song-of-solomon" / "1.html").read_text()
     assert "→</a>" not in last
     sitemap = (dist / "sitemap.xml").read_text()
-    assert sitemap.count("<loc>") == 1191 and f"<loc>{bs.BASE}/read/</loc>" in sitemap
+    assert 'content="noindex, follow"' in gen1 and "noindex" not in (dist / "read" / "index.html").read_text()
+    assert bs.TOPIC_MARK not in index and "topic-pages" not in index
+    assert sitemap.count("<loc>") == 2 and "/read/genesis/" not in sitemap and f"<loc>{bs.BASE}/read/</loc>" in sitemap
     llms = (dist / "llms.txt").read_text()
-    assert "## Topics" not in llms and "all 66 books and 1,189 chapters" in llms and "- [Song of Solomon](" in llms
-    assert "1 chapter\n" in llms and "1124 chapters" in llms
+    assert "## Topics" not in llms and "all 66 books and 1,189 chapters" in llms and f"({bs.BASE}/read/)" in llms
     assert (dist / "CNAME").read_text() == bs.HOST + "\n" and (dist / "abc123.txt").read_text() == "abc123"
     assert (dist / ".nojekyll").exists() and (dist / "404.html").exists() and (dist / "read" / "index.html").exists()
     assert (dist / "img" / "x.jpg").exists() and (dist / "data" / "bible.json").exists() and (dist / "site-analytics.js").exists()
     assert "Sitemap: https://forbidden.noblerworks.com/sitemap.xml" in (dist / "robots.txt").read_text()
-    assert "dist/: 1191 URLs in the sitemap" in capsys.readouterr().out
+    assert "dist/: 2 URLs in the sitemap" in capsys.readouterr().out
 
 
 def test_main_rebuilds_dist_from_scratch(tmp_path, monkeypatch):
@@ -115,7 +116,9 @@ def test_main_with_card_pages(tmp_path, monkeypatch):
     assert "<h2>Claims &amp; &lt;tests&gt;</h2>" in hub and '<a href="/sec1/">Section sec1</a>' in hub and '"/sec0/"' not in hub
     assert (dist / "sec22" / "index.html").read_text().count("noindex") == 1
     sitemap = (dist / "sitemap.xml").read_text()
-    assert sitemap.count("<loc>") == 1191 + 21 and f"<loc>{bs.BASE}/sec0/</loc>" in sitemap
+    assert sitemap.count("<loc>") == 2 + 21 and f"<loc>{bs.BASE}/sec0/</loc>" in sitemap
+    index = (dist / "index.html").read_text()
+    assert '<nav class="topic-pages"' in index and '<a href="/sec20/">Section sec20</a>' in index and 'href="/sec22/"' not in index
     llms = (dist / "llms.txt").read_text()
     assert "## Topics" in llms and f"- [Section sec0]({bs.BASE}/sec0/): Blurb for sec0 (3 claims)." in llms
     assert "(63 claims on the 21 topic pages below)" in llms
@@ -150,17 +153,25 @@ def test_main_needs_every_preview_image_and_enough_sections(tmp_path, monkeypatc
 def test_main_checks_the_chapter_count(tmp_path, monkeypatch):
     make_site(tmp_path, monkeypatch, chapters_in_last=1000)
     monkeypatch.setenv("FK_SKIP_CARDS", "1")
-    with pytest.raises(SystemExit, match="expected 1191 sitemap URLs, built 1067"):
+    with pytest.raises(SystemExit, match="expected 1189 chapter pages, built 1065"):
+        bs.main()
+
+
+def test_main_needs_the_topic_pages_marker(tmp_path, monkeypatch):
+    root = make_site(tmp_path, monkeypatch)
+    monkeypatch.setenv("FK_SKIP_CARDS", "1")
+    page = root / "site" / "index.html"
+    page.write_text(page.read_text().replace(bs.TOPIC_MARK, ""))
+    with pytest.raises(SystemExit, match="topic-pages marker"):
         bs.main()
 
 
 def test_llms_txt_links_only_sitemap_pages():
     books = [["Gen", "Genesis", [1, 1]], ["Jude", "Jude", [1]]]
-    urls = [bs.BASE + "/", bs.BASE + "/read/", f"{bs.BASE}/read/genesis/1.html", f"{bs.BASE}/read/jude/1.html", f"{bs.BASE}/dante/"]
+    urls = [bs.BASE + "/", bs.BASE + "/read/", f"{bs.BASE}/dante/"]
     out = bs.llms_txt([("dante", "Dante", "Hell mapped", 13)], books, urls)
     assert out.startswith("# Forbidden Knowledge\n\n> ")
-    assert "- [Genesis](https://forbidden.noblerworks.com/read/genesis/1.html): 2 chapters" in out
-    assert "- [Jude](https://forbidden.noblerworks.com/read/jude/1.html): 1 chapter" in out
+    assert "/read/genesis/" not in out  # chapters are noindex
     assert "(13 claims on the 1 topic pages below)" in out and "all 2 books and 3 chapters" in out
     assert re.search(r"never presented as meaningful", out)
     with pytest.raises(SystemExit, match="llms.txt links pages not in the sitemap"):
