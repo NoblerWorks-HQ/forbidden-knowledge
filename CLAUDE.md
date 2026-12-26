@@ -6,6 +6,8 @@ Nobler Works open-source demo, branded "Forbidden Knowledge" since 2026-11-01: l
 - No claude.ai artifact: the public site is the only home (the artifact copy was deleted 2026-11-10).
 - Keep the OpenBible CC BY attribution in the footer. Code Breaker always shows chance baselines; never present ELS hits as meaningful.
 - Card hubs are also static, indexable pages (`/<section>/`, in the sitemap): `scripts/prerender_cards.mjs` renders them in headless Chromium to `site/cards.json` (gitignored), which `build_site.py` requires and checks against index.html; deploy-pages.sh runs it, CI builds with `FK_SKIP_CARDS=1`.
+- `/read/` chapter pages are `noindex, follow` and not in the sitemap (2026-12-26: duplicate KJV text was 97% of it when Google dropped the site). `build_site.py` puts plain links to the card pages above the footer of index.html (the `topic-pages` comment), since crawlers ignore the `#hash` menus.
+- Card sources: `SOURCES` in index.html, keyed by section and slugged card title. Only pages opened during a fact-check; never add one from memory. Renaming a card means renaming its key (the prerender fails on orphans).
 - Social previews: `site/og/*.jpg` (1200x630, committed) from `scripts/build_og.py` (Pillow: `~/.cache/motion-studio-venv/bin/python`); re-run after adding a section or editing `VIEW_INFO`. `build_site.py` makes `/<section>/` share pages that use them.
 - `site/img/` holds public-domain Wikimedia Commons images only (checked license, resized to 900px max); credit each in `IMG` in index.html.
   Exception: `site/img/app-*.jpg` are our own products' social images (the home page app strip).
