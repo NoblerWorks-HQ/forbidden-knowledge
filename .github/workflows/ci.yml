@@ -50,4 +50,6 @@ jobs:
       - name: dist/ has the pages the deploy publishes
         run: |
           test -f dist/index.html && test -f dist/sitemap.xml && test -f dist/CNAME
-          n=$(grep -c '<loc>' dist/sitemap.xml); echo "sitemap URLs: $n"; test "$n" -ge 1000
+          # No card pages here (FK_SKIP_CARDS), and the chapters are noindex: only / and /read/ are listed
+          n=$(grep -c '<loc>' dist/sitemap.xml); echo "sitemap URLs: $n"; test "$n" -ge 2
+          test "$(find dist/read -mindepth 2 -name '*.html' | wc -l)" -eq 1189

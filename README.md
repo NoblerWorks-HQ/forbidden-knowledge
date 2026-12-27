@@ -54,8 +54,8 @@ python3 -m http.server -d site  # then open http://localhost:8000
 
 ## Public site
 
-`scripts/deploy-pages.sh` rebuilds the data, builds `dist/` (the app plus one indexable page per
-chapter, sitemap, CNAME) and commits it to the `gh-pages` branch, which GitHub Pages serves at
+`scripts/deploy-pages.sh` rebuilds the data, builds `dist/` (the app, one indexable page per
+topic, one `noindex` page per Bible chapter, sitemap, CNAME) and commits it to the `gh-pages` branch, which GitHub Pages serves at
 https://forbidden.noblerworks.com. `--dry-run` builds without pushing.
 
 After a deploy, `scripts/seo/notify-search-engines.mjs` pings IndexNow and Search Console.

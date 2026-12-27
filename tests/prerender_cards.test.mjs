@@ -47,10 +47,18 @@ test("renders every card section to cards.json, hashed against index.html", { sk
     const cards = secs.flatMap(([, s]) => s.blocks.filter((b) => b.id));
     assert.ok(cards.length >= 300, `only ${cards.length} cards`);
     for (const [v, s] of secs) { assert.ok(s.title, `${v} has no title`); assert.ok(Array.isArray(s.blocks)); }
+    // Religions waits for world.json: a fixed 300 ms wait used to drop its cards or save them without ids
+    assert.ok(out.sections.religions.blocks.length >= 15, "Religions cards are missing");
+    assert.equal(secs.flatMap(([, s]) => s.blocks).filter((b) => b.id === "").length, 0, "cards without an id");
     for (const c of cards) {
       assert.ok(c.title && c.html, `card ${c.id} is empty`);
       assert.doesNotMatch(c.html, /<(button|script|canvas|input|select)\b/, `card ${c.id} kept interactive elements`);
       assert.doesNotMatch(c.html, /href="#/, `card ${c.id} kept a hash link`);
     }
+    // Source lines are added once each, with real links
+    const sourced = cards.filter((c) => c.html.includes('class="srcs"'));
+    assert.ok(sourced.length >= 350, `only ${sourced.length} cards show a source`);
+    for (const c of sourced) assert.match(c.html, /class="srcs">Sources?:<a href="https?:\/\/[^"]+" target="_blank" rel="noopener">[^<]+<\/a>/, `card ${c.id}`);
+    for (const c of sourced) assert.equal(c.html.split('class="srcs"').length, 2, `card ${c.id} repeats its sources`);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

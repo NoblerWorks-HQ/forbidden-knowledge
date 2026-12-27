@@ -42,10 +42,20 @@ try {
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto(`http://127.0.0.1:${port}/index.html`);
   await page.waitForFunction(() => typeof D !== "undefined" && D, null, { timeout: 60000 });
-  const sections = await page.evaluate(async () => {
+  const { out: sections, orphans } = await page.evaluate(async () => {
     warmViews();
     for (const v of SEARCHABLE) enhance(v);
-    await new Promise((r) => setTimeout(r, 300));
+    // Some sections fetch data first (Religions last of all), then enhance() runs again to give the new cards ids
+    // and sources: wait until every card has an id and none has been added for a second, not for a fixed time
+    const all = () => SEARCHABLE.flatMap((v) => cardsIn(document.getElementById("v-" + v)));
+    const deadline = Date.now() + 60000;
+    for (let last = -1, still = 0; still < 4;) {
+      if (Date.now() > deadline) throw new Error("cards were still rendering after 60 s");
+      await new Promise((r) => setTimeout(r, 250));
+      const cards = all(), done = document.querySelector("#rel-cards .card") && cards.every((c) => c.id);
+      still = done && cards.length === last ? still + 1 : 0;
+      last = cards.length;
+    }
     const out = {};
     for (const v of SEARCHABLE) {
       const sec = document.getElementById("v-" + v);
@@ -63,8 +73,14 @@ try {
       }
       out[v] = { title: sec.querySelector("h2").textContent.trim(), lede: sec.querySelector(".lede")?.innerHTML.trim() || "", blocks };
     }
-    return out;
+    // A SOURCES key with no card left behind it means a card was renamed and lost its source line
+    const orphans = Object.entries(SOURCES).flatMap(([v, m]) => {
+      const have = new Set(cardsIn(document.getElementById("v-" + v)).map((c) => slug(c.querySelector(":scope > h4").textContent)));
+      return Object.keys(m).filter((k) => !have.has(k)).map((k) => `${v}/${k}`);
+    });
+    return { out, orphans };
   });
+  if (orphans.length) { console.error("SOURCES keys that match no card:\n" + orphans.join("\n")); process.exit(1); }
   if (errors.length) { console.error("page errors:\n" + errors.join("\n")); process.exit(1); }
   const n = Object.values(sections).reduce((s, x) => s + x.blocks.filter((b) => b.id).length, 0);
   if (n < 300) { console.error(`only ${n} cards rendered - expected 400+`); process.exit(1); }
